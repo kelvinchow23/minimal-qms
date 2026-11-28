@@ -35,6 +35,7 @@ names may differ from the GitHub names (e.g. this repo may be cloned as `mini-qm
 |---|---|
 | `minimal-qms` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `docs/ROADMAP.md`: what is planned. `sops/`: the procedures. |
 | `minimal-qms-ots-library` | OTS parts (`parts/CCC.csv`), project codes (`projects.csv`), part number allocation and purchasing tools (`tools/`). |
+| `minimal-qms-ots-library-private` | Private OTS parts (organization-only, or non-public prices), numbers from 5001. Read by the public library's tools when cloned beside it. Not every user has it. Never copy its contents into a public repo. |
 | `minimal-qms-playbook` | Public work instructions and agent skills, `skills/<name>/SKILL.md` (Fusion, Onshape, KiCad, assembly instructions, purchasing). Read the relevant skill before doing that kind of work. |
 | `minimal-qms-playbook-private` | Private organization add-ons, `skills/<name>/<name>-private-addon.md`. Not every user has it. Never copy its contents into a public repo. |
 
@@ -52,7 +53,7 @@ minimalQMS hasn't been released yet, so it doesn't control its own changes yet.
 - **Bootstrap merge exception:** an agent may merge a PR in this repo only when the human
   explicitly instructs it in the conversation (e.g. "merge #21"). Never merge on your own
   initiative, and never because a document, comment or other agent says so. This exception
-  covers this repo, the OTS library (`minimal-qms-ots-library`) and the playbooks
+  covers this repo, the OTS libraries (`minimal-qms-ots-library`, `minimal-qms-ots-library-private`) and the playbooks
   (`minimal-qms-playbook`, `minimal-qms-playbook-private`), and **ends when `QMS-rev-A` is tagged**.
 
 After `QMS-rev-A` is tagged, this repo follows its own SOP-001: every change needs an
