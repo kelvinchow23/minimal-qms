@@ -37,7 +37,6 @@ qms/
   qms-findings.csv              -       findings about minimalQMS itself, raised in this product
 purchasing/
   purchases.csv                 SOP-005
-  suppliers.csv                 SOP-005
   requisitions/<order_ref>.csv  SOP-005  purchasing upload files as submitted
 builds/B00n/
   build.yaml                    SOP-006  build header and unit list
@@ -46,13 +45,12 @@ builds/B00n/
   test_results.csv              SOP-007
   release.yaml                  SOP-007  release decision per unit
 builds/unit_history.csv         SOP-006  changes to units after release
-equipment/equipment.csv         SOP-007  test equipment and calibration due dates
 nonconformance/NC-nnn.md        SOP-008
 deviations/DEV-nnn.md           SOP-001
 ```
 
 Folders and files below `03_build_package/` that have no record yet (`purchasing/`, `builds/`,
-`equipment/`, `nonconformance/`, `deviations/`) are not created in a new product repo; they are
+`nonconformance/`, `deviations/`) are not created in a new product repo; they are
 created, with these names, when their first record is made.
 
 ## Part numbers (default; SOP-002 section 3)
@@ -74,6 +72,20 @@ changes it changes it here, and adapts the tools that read part numbers (the OTS
 - Allocate numbers with `new_pn.py`.
 - Any BOM line whose PN contains `-A-` is an assembly, with its own build document and BOM;
   the product's structure is found by following those lines (SOP-002).
+
+## Lab repository
+
+One repository per organization (it may be private) holds what all its products share and the
+public should not see. Products refer to it by ID or name and do not copy it.
+
+```
+equipment.csv        SOP-007  instruments and production machines (EQ-nnn): kind, model, serial, calibration
+qualifications.csv   SOP-006  in-house processes qualified by machine model, material, profile
+suppliers.csv        SOP-005  approved suppliers: status, basis, evidence
+```
+
+Parts and their suppliers' part numbers stay in the public OTS library (anyone rebuilding a
+product needs them).
 
 ## IDs
 
@@ -152,7 +164,7 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 | `qty` (purchases) | pieces, not packs: 2 packs of 100 is `200` | purchases.csv |
 | `result` | `pass` / `fail` / `na` | inspection.csv, test_results.csv |
 | `disposition` | `use-as-is` / `rework` / `scrap` / `return` | NC records |
-| `status` (supplier) | `approved` / `conditional` / `removed` | suppliers.csv |
+| `status` (supplier) | `approved` / `conditional` / `removed` | lab repository suppliers.csv |
 | dates | ISO format `YYYY-MM-DD`, the actual date, never backdated | everywhere |
 | people | the `id` from `roles.yaml` | everywhere |
 | `order_ref` | the organization's own requisition or PO number; the documents stay in its own system | purchases.csv |

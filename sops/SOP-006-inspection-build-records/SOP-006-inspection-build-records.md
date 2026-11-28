@@ -102,7 +102,22 @@ such as calibration values are recorded in the unit's build or history records.
 Credentials are never stored in the repo.
 *Basis: ISO §8.5.2, §8.5.6*
 
-## 8. Records
+## 8. In-house processes
+A part made in house (e.g. 3D printed) is checked like a bought one: its build checks show each
+part is right. The process that makes it is qualified once, the way a supplier is approved:
+- **What is qualified:** the machine model, material and profile together (e.g. 3D printing on a
+  Bambu Lab P1S, Bambu PETG HF, 0.20 mm Standard), not each machine. Machines of a qualified
+  model are kept fit for use (maintenance and repairs logged against their `EQ-nnn`).
+- **How:** a standard test part (3DBenchy for 3D printing: size within ±0.3 mm of 60 × 31 × 48
+  mm, overhangs, bridges and the chimney hole clean), or the first article of a real part
+  passing its build checks. Record it in `qualifications.csv` in the lab repository, with
+  the evidence.
+- **Requalify** when the model, material, profile or nozzle size changes.
+- A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
+  tested destructively) needs a validation plan instead (ISO §8.5.1 f).
+*Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
+
+## 9. Records
 `build.yaml`, `inspection.csv` and `trace.csv` in `builds/B00n/`, the assembly instructions
 and the inspection checks are controlled under SOP-001. CI checks that every Class A and B line in `trace.csv` refers to an existing
 purchase line, and that every Class A purchase line used has passed inspection.
