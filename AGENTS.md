@@ -81,7 +81,9 @@ of date.
    `[PN] revX: summary (ECR #n)`.
 6. **Run the checks before finishing** (CI checks, once they exist), and report failures
    honestly. Never claim a check passed if you didn't run it.
-7. **No secrets in the repo:** no API keys, tokens, passwords or personal data.
+7. **No secrets in the repo:** no API keys, tokens, passwords or personal data. No price
+   that is not public (a quote, a discount) in a public repo: it goes in the private OTS
+   library, and the public record says `on request` (SOP-005 section 6).
 8. **AI output is input, not a decision.** When you review a design or summarize a
    discussion, list each finding so a human can accept or reject it. Don't resolve them
    yourself.
