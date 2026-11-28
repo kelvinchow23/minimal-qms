@@ -64,6 +64,7 @@ changes it changes it here, and adapts the tools that read part numbers (the OTS
 | Type | Default format | Example |
 |---|---|---|
 | OTS part | `CCC-NNNN`: `CCC` = category code from the OTS library's `categories.csv` | `HWB-0001` M3x8 screws |
+| Private OTS part | `CCC-NNNN` with `NNNN` from 5001, kept in the private OTS library (organization-only parts, non-public prices) | `ECM-5001` |
 | Custom part | `PPP-NNNN`: `PPP` = project code from the OTS library's `projects.csv` | `PRX-0004` printed lid |
 | Custom assembly | `PPP-A-NNNN`: the fixed `-A-` marks an assembly | `PRX-A-0003` assembled PCB |
 
@@ -142,7 +143,7 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 | Column | Values | Used in |
 |---|---|---|
 | `class` | `A` / `B` / `C` | OTS library and BOM sources; sets the A01 Purchasing column |
-| `lifecycle` | `draft` / `released` / `obsolete` | OTS library only; custom parts take their state from git (SOP-002 section 5) |
+| OTS `notes` starting `Obsolete` | e.g. `Obsolete: discontinued; use HWB-0012` | OTS parts have no lifecycle column; an obsolete part keeps its PN and row (SOP-002 section 5) |
 | `unit_price` | price of **one piece**, with `currency` and `price_date` | OTS `parts/CCC.csv`, BOM sources |
 | `pack_qty` | pieces per orderable pack, whole number ≥ 1 (`1` if sold singly); the pack price is `unit_price × pack_qty` | OTS `parts/CCC.csv` only; custom parts are one piece per item |
 | purchasing columns | `manufacturer, manufacturer_pn, supplier, supplier_pn, link, unit_price, pack_qty, currency, price_date`: same names and order in both places, one value per cell (no `mpn`) | OTS `parts/CCC.csv`, BOM `bom.csv` |

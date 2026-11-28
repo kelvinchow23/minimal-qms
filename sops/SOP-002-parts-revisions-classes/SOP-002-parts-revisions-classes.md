@@ -91,8 +91,9 @@ Custom parts and assemblies take their state from git, through their build docum
 | Released | Tagged `<PN>-rev<X>` at G3, once units built from it pass verification (SOP-007), with a GitHub Release carrying the build document and its appendices; title blocks say "Released" with the date, and file names add it (`docs/INTERFACES.md`). From here a change is an ECR and a new revision (SOP-001). |
 | Obsolete | Superseded by a later revision or no longer in any current BOM; earlier revisions stay in their tags and releases. |
 
-OTS parts keep a `lifecycle` column in the OTS library (`draft`, `released`, `obsolete`).
-State changes follow SOP-001.
+OTS parts have no lifecycle: a part in the OTS library is available for use. A part that is
+no longer to be used stays in the library; its notes start with `Obsolete` and give the
+reason. State changes follow SOP-001.
 *Basis: ISO §8.5.2, §7.5.3, §8.3.4 (verification before release). Using git as the record of
 state, and releasing after the first units are verified, are minimalQMS choices.*
 
@@ -163,9 +164,12 @@ The variant, software and tag rules are a minimalQMS choice.*
   blank cells: `-` where a field does not apply. Ordering data is copied into each
   product; the OTS library is the source when a team keeps one.
 - OTS library: `parts/CCC.csv` (one file per prefix), `categories.csv` and `projects.csv`.
+  Organization-only parts, and parts whose price must not be public, are kept in a private
+  OTS library with the same layout; their numbers start at 5001 (`docs/INTERFACES.md`).
 
 These records are controlled under SOP-001. CI checks that every BOM line refers to an
-existing, `released` PN with a class, and that bought items have a supplier.
+existing PN with a class, that custom parts on a released BOM are released, and that bought
+items have a supplier.
 
 ## Appendices
 Appendices are forms and templates that belong to this SOP. They carry the SOP's revision
