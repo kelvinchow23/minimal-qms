@@ -145,6 +145,7 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 | `class` | `A` / `B` / `C` | OTS library and BOM sources; sets the A01 Purchasing column |
 | OTS `notes` starting `Obsolete` | e.g. `Obsolete: discontinued; use HWB-0012` | OTS parts have no lifecycle column; an obsolete part keeps its PN and row (SOP-002 section 5) |
 | `unit_price` | price of **one piece**, with `currency` and `price_date` | OTS `parts/CCC.csv`, BOM sources |
+| OTS `notes` starting `Price on request` | e.g. `Price on request: request a quote from the supplier`; `unit_price` and `price_date` blank | a public OTS part whose price is not public; the price is a price row (same PN, price columns and a source note) in the private OTS library (SOP-005 section 6) |
 | `pack_qty` | pieces per orderable pack, whole number ≥ 1 (`1` if sold singly); the pack price is `unit_price × pack_qty` | OTS `parts/CCC.csv` only; custom parts are one piece per item |
 | purchasing columns | `manufacturer, manufacturer_pn, supplier, supplier_pn, link, unit_price, pack_qty, currency, price_date`: same names and order in both places, one value per cell (no `mpn`) | OTS `parts/CCC.csv`, BOM `bom.csv` |
 | `description` | one line, what the part is first, then key specs; fasteners `Type, size, [style, ]material` (e.g. `Screw, M3 x 6 mm, button head hex drive, 18-8 stainless`) | OTS `parts/CCC.csv`, BOM |

@@ -69,7 +69,19 @@ minimalQMS choice.*
 
 *Basis: minimalQMS choice*
 
-## 6. Records
+## 6. Prices
+- A price that is not public (a quote or a negotiated discount) must never be recorded in a
+  public repo, issue or website.
+- The OTS library row of such a part has no price and notes starting `Price on request`.
+- The price is kept in the private OTS library, with a note naming its source (e.g. the
+  requisition number in the purchasing system).
+- In a public product repo, the stored upload files show such prices as `on request`.
+- A published BOM cost states the cost per unit, the date of its oldest price and the number
+  of parts on request.
+
+*Basis: minimalQMS choice*
+
+## 7. Records
 `purchases.csv`, `suppliers.csv` and the uploaded files in `purchasing/requisitions/` are
 controlled under SOP-001. The organization keeps
 the documents behind each `order_ref` for the same retention period, and retrieves them
