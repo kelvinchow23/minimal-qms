@@ -59,7 +59,7 @@ Record each item ordered as one line in `purchases.csv`:
 - line ID (`P-nnnn`), PN, description, quantity, supplier and link to the item;
 - `order_ref`: the organization's requisition or PO number;
 - order date; on receipt, received date, quantity and supplier lot or job number;
-- inspection result for Class A lines (SOP-006).
+- inspection result for critical parts (SOP-006 section 3); `na` for other lines.
 
 Order for a build document approved for build at G2, or released (SOP-002 section 5).
 Parts for design work before G2 are the exception; mark them `proto` in `notes`; they must

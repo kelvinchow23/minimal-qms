@@ -40,6 +40,12 @@ purchasing/
   requisitions/<order_ref>.csv  SOP-005  purchasing upload files as submitted
 builds/B00n/
   build.yaml                    SOP-006  build header and unit list
+  order_sheet.md                SOP-005  what to order: one req per supplier, totals, stock
+  parts_plan.csv                SOP-005  per part: needed, from stock, to order, made in house
+  stock.csv, extras.csv         SOP-005  stock counted for the build; extra lines on its reqs
+  <supplier>-<date>.csv         SOP-005  upload file per supplier (as submitted: purchasing/requisitions/)
+  B00n_print_<printer>[_n].3mf  SOP-006  sliced plates (project + G-code) as printed
+  print_log.csv                 SOP-006  per part per plate: file, machine (EQ-nnn), filament, state
   A05 records                   SOP-006  filled incoming inspection records (critical parts only)
   trace.csv                     SOP-006  optional: which purchases went into which unit
   test_results.csv              SOP-007
@@ -80,7 +86,7 @@ public should not see. Products refer to it by ID or name and do not copy it.
 
 ```
 equipment.csv        SOP-007  instruments and production machines (EQ-nnn): kind, model, serial, calibration
-qualifications.csv   SOP-006  in-house processes qualified by machine model, material, profile
+qualifications.csv   SOP-006  in-house processes qualified by machine model, material, profile (SOP-006-A07)
 suppliers.csv        SOP-005  approved suppliers: status, basis, evidence, certificate expiry
 suppliers_evidence/  SOP-005  certificate copies, distributor listings, questionnaires
 ```
