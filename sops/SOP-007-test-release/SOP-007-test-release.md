@@ -33,8 +33,13 @@ confirm that it measures what it claims (section 4).
 *Basis: ISO §8.3.4, §8.6*
 
 ## 4. Test equipment
-`equipment.csv` lists each instrument used for an accept or reject decision (`EQ-nnn`),
-whether it requires calibration, the calibration due date and the certificate reference.
+The organization keeps one equipment register, `equipment.csv` in its lab repository
+(`docs/INTERFACES.md`, "Lab repository"), which may be private. It lists each instrument used
+for an accept or reject decision, and each production machine (e.g. a 3D printer), by `EQ-nnn`:
+kind, model, serial, location, whether it requires calibration, the calibration due date and
+the certificate reference. Products cite equipment by `EQ-nnn` in their test procedures and
+build records; they do not keep their own list. Production machines make parts and do not
+measure, so they need no calibration; they are kept fit for use (SOP-006 section 8).
 - Equipment past its calibration due date must not be used.
 - When equipment is found faulty or out of calibration, assess earlier results made with
   it and raise an NC where required.
@@ -67,8 +72,8 @@ before merge.
 *Basis: ISO §8.6*
 
 ## 7. Records
-`TP-nnn.md`, `equipment.csv`, `test_results.csv` and `release.yaml` are controlled under
-SOP-001. Calibration certificates may be kept in the organization's own systems and
+`TP-nnn.md`, `test_results.csv` and `release.yaml` (product repo), and `equipment.csv` (lab
+repository), are controlled under SOP-001. Calibration certificates may be kept in the organization's own systems and
 referred to by number.
 
 ## Appendices
@@ -79,5 +84,5 @@ and change only through a revision of this SOP.
 |---|---|---|---|
 | SOP-007-A01 | Test procedure | [SOP-007-A01-test-procedure.md](SOP-007-A01-test-procedure.md) | `02_design/test_procedures/TP-nnn.md` (issued in appendix A03) |
 | SOP-007-A02 | Test results | [SOP-007-A02-test-results.csv](SOP-007-A02-test-results.csv) | `builds/B00n/test_results.csv` |
-| SOP-007-A03 | Equipment and calibration list | [SOP-007-A03-equipment.csv](SOP-007-A03-equipment.csv) | `equipment/equipment.csv` |
+| SOP-007-A03 | Equipment and calibration list | [SOP-007-A03-equipment.csv](SOP-007-A03-equipment.csv) | lab repository `equipment.csv` (not in product repos) |
 | SOP-007-A04 | Release record | [SOP-007-A04-release.yaml](SOP-007-A04-release.yaml) | `builds/B00n/release.yaml` |

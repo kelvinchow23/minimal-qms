@@ -25,8 +25,11 @@ refers to them.
 *Basis: minimalQMS choice*
 
 ## 3. Suppliers
-`suppliers.csv` lists each supplier with a status (`approved`, `conditional` or
-`removed`), a date, and a basis chosen from:
+The organization keeps one supplier list for all its products, `suppliers.csv` in its lab
+repository (`docs/INTERFACES.md`, "Lab repository"), which may be private. Products name a
+supplier on their BOM lines; they do not keep their own list. The list gives each supplier a
+status (`approved`, `conditional` or `removed`), a date, the evidence for its basis (e.g. a
+public page showing authorized-distributor status), and a basis chosen from:
 
 | Basis | Meaning |
 |---|---|
@@ -82,8 +85,8 @@ minimalQMS choice.*
 *Basis: minimalQMS choice*
 
 ## 7. Records
-`purchases.csv`, `suppliers.csv` and the uploaded files in `purchasing/requisitions/` are
-controlled under SOP-001. The organization keeps
+`purchases.csv` and the uploaded files in `purchasing/requisitions/` (product repo), and
+`suppliers.csv` (lab repository), are controlled under SOP-001. The organization keeps
 the documents behind each `order_ref` for the same retention period, and retrieves them
 by reference when required.
 *Basis: ISO §7.5.3*
@@ -95,4 +98,4 @@ and change only through a revision of this SOP.
 | ID | Title | File | Used in product repos as |
 |---|---|---|---|
 | SOP-005-A01 | Purchase list | [SOP-005-A01-purchases.csv](SOP-005-A01-purchases.csv) | `purchasing/purchases.csv` |
-| SOP-005-A02 | Supplier list | [SOP-005-A02-suppliers.csv](SOP-005-A02-suppliers.csv) | `purchasing/suppliers.csv` |
+| SOP-005-A02 | Supplier list | [SOP-005-A02-suppliers.csv](SOP-005-A02-suppliers.csv) | lab repository `suppliers.csv` (not in product repos) |

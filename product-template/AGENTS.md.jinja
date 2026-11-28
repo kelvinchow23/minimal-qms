@@ -14,7 +14,9 @@ revision `{{ _commit }}` (recorded in `00_planning/plan.yaml` and `.copier-answe
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
   do not edit `qms/forms/` (it is replaced by `copier update`). Findings about minimalQMS
   itself go in `qms/qms-findings.csv`.
-- Folders such as `purchasing/`, `builds/`, `equipment/`, `deviations/` and `nonconformance/`
+- Equipment, process qualifications and approved suppliers are kept in the organization's lab
+  repository (minimalQMS `docs/INTERFACES.md`, "Lab repository"); cite them by ID or name.
+- Folders such as `purchasing/`, `builds/`, `deviations/` and `nonconformance/`
   do not exist until their first record: create them then, with the names in minimalQMS
   `docs/INTERFACES.md`, from the form in `qms/forms/`.
 - Off-the-shelf parts, project codes and purchasing tools are in
