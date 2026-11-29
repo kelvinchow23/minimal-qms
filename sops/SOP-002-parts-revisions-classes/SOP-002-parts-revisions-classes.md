@@ -130,8 +130,9 @@ purchase line or print job.
 - **Label:** mark the serial number on the unit. Where the PN is already marked on the unit,
   the label may show only `YYMMDD<letter>`.
 - **Record:** the serial number is listed in the build record (SOP-006), which links it to
-  the assembly revision, its Class A purchase lines and any sub-assembly serial numbers.
-  No separate form is required.
+  the assembly revision and any sub-assembly serial numbers, and, where purchase
+  traceability is required (SOP-006 section 6), to its purchase lines. No separate form is
+  required.
 - Purchased assemblies receive their serial number at incoming inspection (SOP-006).
 
 *Basis: ISO §8.5.2. The format is a minimalQMS choice.*

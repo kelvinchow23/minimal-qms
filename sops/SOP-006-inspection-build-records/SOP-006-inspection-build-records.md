@@ -42,7 +42,7 @@ person doing the work: pictures first, short text. Its sources are kept in
 `02_design/build_document/` and the document is generated from them.
 
 Three kinds of check are kept apart:
-- **Incoming inspection:** on receipt of each Class A part, from its checks
+- **Incoming inspection:** on receipt of each critical part (section 3), from its checks
   (`02_design/build_document/inspection_checks.csv`, SOP-006-A05), issued in appendix A03.
 - **In-process checks:** a check at the end of each assembly step, in the instruction.
 - **Final checks and tests:** after assembly; tests per SOP-007, issued in appendix A03.
@@ -69,13 +69,21 @@ traveller, and the design is fixed: by pull request before release, by ECR after
 information for production)*
 
 ## 5. Opening a build
-Before assembly, record in `builds/B00n/build.yaml`:
+A build starts when its first part is ordered or made (the order sheet is drawn up, or a part
+is printed). Open `builds/B00n/build.yaml` then, and complete it before assembly:
 - build ID, actual start date and builder;
 - assembly PN and revision, its state (approved for build, or released), the git commit
   and CAD version it was built from, and the QMS revision in use;
 - configuration: the revision of every made part and the firmware version;
-- serial numbers to be built (SOP-002 section 7);
-- applicable deviations.
+- serial numbers to be built (SOP-002 section 7); they may be added at assembly;
+- purchase lines bought for the build, and parts taken from stock with where they came from;
+- parts made in house: the sliced file or job, the machine (`EQ-nnn`) and the process it was
+  qualified for (section 8), from the build's print log;
+- equipment (`EQ-nnn`) used for accept or reject decisions in this build;
+- applicable deviations and nonconformances.
+
+The files the build's tools write (order sheet, print log, sliced files) are kept in
+`builds/B00n/` beside it (`docs/INTERFACES.md`).
 
 Build only from a build document approved for build or released (SOP-002 section 5). Any
 other use requires a deviation.
@@ -104,23 +112,32 @@ Credentials are never stored in the repo.
 
 ## 8. In-house processes
 A part made in house (e.g. 3D printed) is checked like a bought one: its build checks show each
-part is right. The process that makes it is qualified once, the way a supplier is approved:
-- **What is qualified:** the machine model, material and profile together (e.g. 3D printing on a
-  Bambu Lab P1S, Bambu PETG HF, 0.20 mm Standard), not each machine. Machines of a qualified
-  model are kept fit for use (maintenance and repairs logged against their `EQ-nnn`).
-- **How:** a standard test part (3DBenchy for 3D printing: size within ±0.3 mm of 60 × 31 × 48
-  mm, overhangs, bridges and the chimney hole clean), or the first article of a real part
-  passing its build checks. Record it in `qualifications.csv` in the lab repository, with
-  the evidence.
-- **Requalify** when the model, material, profile or nozzle size changes.
+part is right. The process that makes it is qualified once for the whole lab, the way a supplier
+is approved; the qualification belongs to no product:
+- **What is qualified:** the machine model, material family and profile together (e.g. 3D
+  printing on a Bambu Lab P1S, PETG, 0.20 mm Standard), not each machine. A material family is
+  the kind of material (PLA, PETG, TPU, ASA or ABS): another brand, colour or variant in the
+  same family needs no new qualification, and the evidence names the exact material used.
+  Machines of a qualified model are kept fit for use (maintenance and repairs logged against
+  their `EQ-nnn`).
+- **How:** standard test parts, the same for every machine, so results can be compared: one
+  measured with a simple instrument and one checked by eye. For 3D printing, printed together:
+  a 30 mm cube, each of its three sizes within ±0.2 mm of 30.0 mm with calipers; and a 3DBenchy
+  with clean overhangs and bridges, an open chimney hole and little stringing. A product's own
+  parts do not qualify a process: their build checks show the parts are right, not what the
+  process can do. Record it in `qualifications.csv` in the lab repository (SOP-006-A07), with
+  the evidence kept there: the sliced file (it holds the settings), the measured sizes with
+  the instrument's `EQ-nnn`, and a photo.
+- **Requalify** when the model, material family, profile or nozzle size changes.
 - A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
   tested destructively) needs a validation plan instead (ISO §8.5.1 f).
 *Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
 
 ## 9. Records
-`build.yaml`, `inspection.csv` and `trace.csv` in `builds/B00n/`, the assembly instructions
-and the inspection checks are controlled under SOP-001. CI checks that every Class A and B line in `trace.csv` refers to an existing
-purchase line, and that every Class A purchase line used has passed inspection.
+`build.yaml`, `inspection.csv`, `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
+instructions and the inspection checks are controlled under SOP-001. CI checks that every
+purchase line of a critical part (section 3) used in a build has passed inspection, and, where
+`trace.csv` is kept (section 6), that each of its lines refers to an existing purchase line.
 
 ## Appendices
 Appendices are forms and templates that belong to this SOP. They carry the SOP's revision
@@ -134,3 +151,5 @@ and change only through a revision of this SOP.
 | SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
 | SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/inspection_checks.csv` (issued in appendix A03) |
 | SOP-006-A06 | Unit history | [SOP-006-A06-unit-history.csv](SOP-006-A06-unit-history.csv) | `builds/unit_history.csv` |
+| SOP-006-A07 | Process qualifications | [SOP-006-A07-qualifications.csv](SOP-006-A07-qualifications.csv) | lab repository `qualifications.csv` (not in product repos) |
+| SOP-006-A08 | Print log | [SOP-006-A08-print-log.csv](SOP-006-A08-print-log.csv) | `builds/B00n/print_log.csv` |
