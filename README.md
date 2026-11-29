@@ -59,8 +59,14 @@ what happens underneath.
 
 ![minimalQMS process](docs/img/minimalqms-process.png)
 
-A project goes through five stages, and each ends at a gate where you approve the work
-before moving on. If a build fails verification, you don't start over: you change the
+A project goes through five stages, and each ends at a gate where the work is approved
+before moving on. How often you are asked depends on the involvement level you choose for the
+project: at **agent-driven** the agent drafts scope, requirements and design with you and you
+approve once before anything is ordered, then once more when the first unit works; at
+**balanced** you approve three times; at **human-driven** you approve at every gate. The gates
+and their records are the same at every level.
+
+If a build fails verification, you don't start over: you change the
 design, have that change reviewed, and build and test again until it passes. Once the
 units are released, what you learned becomes the starting point for the next iteration.
 Small fixes to a released design, like a hole that's slightly too small, go through a
