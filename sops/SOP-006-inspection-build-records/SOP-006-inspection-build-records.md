@@ -112,15 +112,17 @@ Credentials are never stored in the repo.
 
 ## 8. In-house processes
 A part made in house (e.g. 3D printed) is checked like a bought one: its build checks show each
-part is right. The process that makes it is qualified once, the way a supplier is approved:
+part is right. The process that makes it is qualified once for the whole lab, the way a supplier
+is approved; the qualification belongs to no product:
 - **What is qualified:** the machine model, material and profile together (e.g. 3D printing on a
   Bambu Lab P1S, Bambu PETG HF, 0.20 mm Standard), not each machine. Machines of a qualified
   model are kept fit for use (maintenance and repairs logged against their `EQ-nnn`).
-- **How:** a standard test part (3DBenchy for 3D printing: size within ±0.3 mm of 60 × 31 × 48
-  mm, overhangs, bridges and the chimney hole clean), or the first article of a real part
-  passing its build checks. Record it in `qualifications.csv` in the lab repository
-  (SOP-006-A07), with the evidence: the sliced file (it holds the settings) and the check
-  results.
+- **How:** a standard test part, the same one for every machine, so results can be compared
+  (3DBenchy for 3D printing: size within ±0.3 mm of 60 × 31 × 48 mm, overhangs, bridges and the
+  chimney hole clean). A product's own parts do not qualify a process: their build checks show
+  the parts are right, not what the process can do. Record it in `qualifications.csv` in the
+  lab repository (SOP-006-A07), with the evidence kept there: the sliced file (it holds the
+  settings), the measured sizes with the instrument's `EQ-nnn`, and a photo.
 - **Requalify** when the model, material, profile or nozzle size changes.
 - A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
   tested destructively) needs a validation plan instead (ISO §8.5.1 f).
