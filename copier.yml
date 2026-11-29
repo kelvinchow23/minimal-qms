@@ -1,5 +1,5 @@
 # Copier template for minimalQMS product repos.
-#   copier copy gh:kelvinchow23/minimal-qms <new-project-folder>
+#   copier copy gh:kelvinchow23/minimal-qms-rulebook <new-project-folder>
 #   copier update            (inside a product repo, to pick up a newer minimalQMS revision)
 # The template files are in product-template/. Starter files and qms/forms/ are generated from
 # the SOP appendices by tools/sync_template.py; do not edit those copies by hand.
@@ -62,4 +62,4 @@ _message_after_copy: |
   Next:
     1. cd {{ _copier_conf.dst_path }} && git init && git add -A && git commit -m "[QMS] project created from minimalQMS template"
     2. Open an agent session in the new folder and start G0. The agent reads AGENTS.md.
-    3. When G0 is approved, register {{ project_code }} in minimal-qms-ots-library/projects.csv.
+    3. When G0 is approved, register {{ project_code }} in minimal-qms-locker-room/projects.csv.

@@ -7,9 +7,9 @@ Instructions for any AI agent (Claude Code, Codex, Cowork, …) working in this 
 
 **{{ project_name }}** (project code `{{ project_code }}`): {{ description }}
 
-This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms),
+This product is developed under [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook),
 revision `{{ _commit }}` (recorded in `00_planning/plan.yaml` and `.copier-answers.yml`).
-- The procedures (SOPs) are in the minimal-qms repo, `sops/`. Shared names, IDs and the
+- The procedures (SOPs) are in the minimal-qms-rulebook repo, `sops/`. Shared names, IDs and the
   layout of this repo are defined in its `docs/INTERFACES.md`.
 - Every form and template is copied into `qms/forms/` here. Create records from those copies;
   do not edit `qms/forms/` (it is replaced by `copier update`). Findings about minimalQMS
@@ -20,7 +20,7 @@ revision `{{ _commit }}` (recorded in `00_planning/plan.yaml` and `.copier-answe
   do not exist until their first record: create them then, with the names in minimalQMS
   `docs/INTERFACES.md`, from the form in `qms/forms/`.
 - Off-the-shelf parts, project codes and purchasing tools are in
-  [minimal-qms-ots-library](https://github.com/kelvinchow23/minimal-qms-ots-library).
+  [minimal-qms-locker-room](https://github.com/kelvinchow23/minimal-qms-locker-room).
 
 The human does not need to read the SOPs. Your job is to follow them on the human's behalf:
 ask the right questions at the right time, keep the records, and bring decisions to the
