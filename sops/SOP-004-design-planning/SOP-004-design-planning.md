@@ -68,7 +68,8 @@ work), §8.3.4, §7.5.1 (documented information to the extent necessary). The th
 a minimalQMS choice.*
 
 ## 4. Plan
-`plan.yaml` states the involvement level, the goal, scope, responsibilities (from `roles.yaml`), and for each
+`plan.yaml` states the involvement level, the origin (a new design, or an existing one
+being adopted, section 7a), the goal, scope, responsibilities (from `roles.yaml`), and for each
 gate the target date, actual date and approval reference. Change a target date through a
 PR with a one-line reason; earlier targets remain in the git history.
 *Basis: ISO §8.3.2. Recording planned and actual dates is a minimalQMS choice.*
@@ -110,6 +111,41 @@ revisions and passes the gates again.
   follows SOP-001 alone (ECR, review, new revision) without gates.
 
 *Basis: ISO §8.3.2, §8.3.6. The iteration model is a minimalQMS choice.*
+
+## 7a. Adopting an existing design
+A design that already exists (a CAD model, built hardware, or both) is brought under
+minimalQMS so that it can be rebuilt and released. It passes the same gates, and `plan.yaml`
+records `origin: existing`. The aim of the first iteration is a package the unit can be
+rebuilt from, not a better design: improvements are noted for a later iteration, unless the
+unit cannot be rebuilt without them.
+- **Keep what was found.** Before anything is changed, the existing state is recorded and
+  kept unedited in `02_design/as_found/`: photos of the built unit, the CAD as found (a copy,
+  or a marked version in the CAD tool), and any documents that came with it.
+- **G0, scope:** what exists and where (CAD, units, documents, who built it), what is missing,
+  and what done means (how many units are rebuilt). The as-found inventory (SOP-004-A07) is
+  started: every part of the unit and every component in the CAD, each marked as modelled,
+  missing from the CAD or not yet identified.
+- **G1, requirements:** written from what the existing unit does and is used for, with the
+  source `as built`. A requirement the unit is not known to meet says so. Risks as in
+  section 5, including parts that can no longer be bought.
+- **Design stage, in this order:**
+  1. Complete the CAD: model what is missing (off-the-shelf parts from supplier models, custom
+     parts measured from the unit) and bring the model to the CAD skill's standard.
+  2. Identify everything that must be bought: the manufacturer's part, a supplier, whether it
+     is still available, and a substitute where it is not. Allocate part numbers (SOP-002).
+  3. Write the build document from the unit and the CAD, taking the unit apart if needed.
+
+  Each inventory line ends as a BOM line, a make file, or "not needed" with a reason. Where
+  the unit and the CAD differ, the difference is recorded with the decision on which is right.
+- **G2:** the package is reviewed as for a new design. Parts still not identified are listed;
+  the build is not approved while one of them is needed to rebuild the unit.
+- **Build and verify:** one unit is rebuilt from the package alone. Anything that had to be
+  asked, or taken from the original unit, is a finding against the package. The rebuilt unit
+  is tested against the requirements, beside the original where there is one.
+- **Revision:** the first released revision is A. The as-found state has no revision.
+
+*Basis: ISO §8.3.2, §8.3.3 (earlier designs as an input), §8.3.5. The adoption path is a
+minimalQMS choice.*
 
 ## 8. Scorecard
 Each iteration has a scorecard (`00_planning/scorecard.csv`, SOP-004-A05), compiled by the
@@ -158,3 +194,4 @@ and change only through a revision of this SOP.
 | SOP-004-A04 | Risk list (simplified FMEA) | [SOP-004-A04-risks.csv](SOP-004-A04-risks.csv) | `01_requirements/risks.csv` |
 | SOP-004-A05 | Iteration scorecard | [SOP-004-A05-scorecard.csv](SOP-004-A05-scorecard.csv) | `00_planning/scorecard.csv` |
 | SOP-004-A06 | Gate checklists | [SOP-004-A06-gate-checklists.md](SOP-004-A06-gate-checklists.md) | Used by agents and reviewers; not copied |
+| SOP-004-A07 | As-found inventory (adopted designs) | [SOP-004-A07-as-found-inventory.csv](SOP-004-A07-as-found-inventory.csv) | `02_design/as_found/inventory.csv` |

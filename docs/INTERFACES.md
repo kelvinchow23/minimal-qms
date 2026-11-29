@@ -18,6 +18,9 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   risks.csv                     SOP-004  RISK-nnn (lightweight FMEA)
 02_design/
   reviews/DR-nnn/               SOP-003  package, minutes, transcript, visuals
+  as_found/                     SOP-004  adopted designs only: the design as found (photos,
+                                         CAD copy, documents), kept unedited, and
+                                         inventory.csv (SOP-004-A07)
   build_document/               SOP-006  sources of each build document: steps, pictures,
                                          bom.csv, inspection_checks.csv, CAD/ECAD exports
   test_procedures/TP-nnn.md     SOP-007  test procedure and analysis sources, test tools

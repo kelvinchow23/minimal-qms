@@ -46,6 +46,14 @@ involvement:
     - human-driven
   # no default: the person creating the project chooses
 
+origin:
+  type: str
+  help: "A new design, or an existing one (CAD or built hardware) being adopted so it can be rebuilt and released (SOP-004 section 7a)"
+  choices:
+    - new
+    - existing
+  default: new
+
 mcad_tool:
   type: str
   help: Mechanical CAD tool
