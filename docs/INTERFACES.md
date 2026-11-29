@@ -81,7 +81,8 @@ public should not see. Products refer to it by ID or name and do not copy it.
 ```
 equipment.csv        SOP-007  instruments and production machines (EQ-nnn): kind, model, serial, calibration
 qualifications.csv   SOP-006  in-house processes qualified by machine model, material, profile
-suppliers.csv        SOP-005  approved suppliers: status, basis, evidence
+suppliers.csv        SOP-005  approved suppliers: status, basis, evidence, certificate expiry
+suppliers_evidence/  SOP-005  certificate copies, distributor listings, questionnaires
 ```
 
 Parts and their suppliers' part numbers stay in the public OTS library (anyone rebuilding a

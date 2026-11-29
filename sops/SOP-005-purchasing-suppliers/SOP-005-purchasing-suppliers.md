@@ -33,13 +33,18 @@ public page showing authorized-distributor status), and a basis chosen from:
 
 | Basis | Meaning |
 |---|---|
+| `certified` | Holds a current quality-system certificate (ISO 9001, or a sector standard such as ISO 13485 or AS9120). A copy of the certificate is kept with the list and its expiry date recorded; at expiry, save the renewed certificate or approve on another basis |
 | `authorized-distributor` | Authorized distributor for the manufacturer (e.g. Mouser, Digi-Key) |
 | `manufacturer-direct` | Bought from the manufacturer or its own store |
 | `established-supplier` | Widely used industrial supplier with published specifications (e.g. McMaster-Carr) |
 | `prior-good-results` | Used before without nonconformances |
 | `sole-source` | Only available source for the item |
+| `qualified` | Custom-part supplier (e.g. a machine shop) qualified by a questionnaire on its quality controls, or by its first batches checked in full and passed; the questionnaire or inspection records are kept as evidence |
 | `trial` | First order; status `conditional` until the parts have been used without a nonconformance |
 
+- Prefer evidence a stranger can check: a certificate copy, the manufacturer's own list of
+  authorized distributors, or the supplier's published quality page, each with the date it
+  was checked.
 - An approved supplier does not need ISO 9001 certification; the basis above is enough for
   catalogue parts. A supplier of critical custom parts (SOP-006 section 3) is chosen on
   `prior-good-results`, a certification, or a first order checked in full.
