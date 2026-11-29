@@ -18,6 +18,7 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   risks.csv                     SOP-004  RISK-nnn (lightweight FMEA)
 02_design/
   reviews/DR-nnn/               SOP-003  package, minutes, transcript, visuals
+  reviews/findings.csv          SOP-003  every finding about the product, with its decision (F-nnn)
   as_found/                     SOP-004  adopted designs only: the design as found (photos,
                                          CAD copy, documents), kept unedited, and
                                          inventory.csv (SOP-004-A07)
@@ -45,7 +46,8 @@ builds/B00n/
   build.yaml                    SOP-006  build header and unit list
   order_sheet.md                SOP-005  what to order: one req per supplier, totals, stock
   parts_plan.csv                SOP-005  per part: needed, from stock, to order, made in house
-  stock.csv, extras.csv         SOP-005  stock counted for the build; extra lines on its reqs
+  stock.csv, extras.csv         SOP-005  stock counted for the build (pn, qty_on_hand, source);
+                                         extra lines on its reqs
   <supplier>-<date>.csv         SOP-005  upload file per supplier (as submitted: purchasing/requisitions/)
   B00n_print_<printer>[_n].3mf  SOP-006  sliced plates (project + G-code) as printed
   print_log.csv                 SOP-006  per part per plate: file, machine (EQ-nnn), filament, state
@@ -109,6 +111,7 @@ product needs them).
 | `DEV-nnn` | Deviation | SOP-001 | `DEV-001` |
 | `DR-nnn` | Formal design review | SOP-003 | `DR-004` |
 | `A-nnn` | Action from a review | SOP-003 | `A-012` |
+| `F-nnn` | Finding about the product | SOP-003 | `F-007` |
 | `G0`–`G4` | Gates | SOP-004 | `G2` |
 | `REQ-nnn` | Requirement | SOP-004 | `REQ-007` |
 | `RISK-nnn` | Risk (FMEA line) | SOP-004 | `RISK-003` |

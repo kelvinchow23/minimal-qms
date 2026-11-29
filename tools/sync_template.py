@@ -26,6 +26,7 @@ STARTERS = {
     "SOP-001-A02-eco-pr-template.md": ".github/pull_request_template.md",
     "SOP-002-A02-bom.csv": "02_design/build_document/bom.csv",
     "SOP-003-A03-worklog.md": "worklog.md",
+    "SOP-003-A04-findings.csv": "02_design/reviews/findings.csv",
     "SOP-004-A02-gates.yaml": "00_planning/gates.yaml",
     "SOP-004-A04-risks.csv": "01_requirements/risks.csv",
     "SOP-004-A05-scorecard.csv": "00_planning/scorecard.csv",

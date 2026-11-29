@@ -2,12 +2,15 @@
 
 # Gate checklists
 
-Each gate has two lists. **Records** must exist before the gate review; CI checks them
+Each gate has two lists. **Records** must exist before the gate review; the agent checks them
 against `gates.yaml`. **Questions** are answered in the review; the agent uses them to
 prepare the review package (SOP-003) and asks them during the stage, so that they are
 answered as the work happens rather than at the gate.
 
 For a later iteration, answer each question for what the iteration changes.
+
+Before any gate: every line of the findings list (`02_design/reviews/findings.csv`, SOP-003
+section 6a) raised so far is decided or deferred.
 
 ## G0 Scope approved
 

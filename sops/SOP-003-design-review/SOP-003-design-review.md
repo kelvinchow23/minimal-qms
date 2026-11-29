@@ -41,7 +41,8 @@ contains:
   (before/after renders, annotated screenshots, PCB layer images), and the requirements
   and risks affected.
 - **Independent findings:** from a fresh agent session with no memory of the design work.
-- **Open items:** carried-over actions and known gaps.
+- **Open items:** carried-over actions, known gaps, and the open lines of the findings list
+  (section 6a) by ID.
 - **Gate checklist:** at a gate review, the answer to each question in the gate checklist
   (SOP-004-A06), with links to the evidence.
 
@@ -72,6 +73,22 @@ The minutes are merged by a human through a PR (SOP-001). An action remains open
 is closed with evidence or carried forward at the next gate.
 *Basis: ISO §8.3.4, §8.3.6. Transcript archiving is a minimalQMS choice.*
 
+## 6a. Findings list
+Every finding about the product is kept in one list, `02_design/reviews/findings.csv`
+(SOP-003-A04), whatever raised it: a review, an independent check, a build, a test, or the
+as-found inventory of an adopted design (SOP-004 section 7a). Each line has an ID (`F-nnn`),
+the date, where it came from, the finding, the agent's recommendation with a one-line reason,
+the human's decision (accept, reject with a reason, or defer to a named gate or iteration),
+who decided, the status, and the record that holds the detail.
+- The agent adds lines and recommendations. Only the human decides.
+- A gate approval is not asked while a line raised before that gate is undecided: each is
+  decided or deferred first.
+- A review package lists the open lines by ID instead of repeating them.
+- Findings about minimalQMS itself are kept apart, in `qms/qms-findings.csv`.
+
+*Basis: ISO §8.3.4 (problems found in reviews and the actions taken are recorded). One list
+is a minimalQMS choice.*
+
 ## 7. Check-ins
 The agent adds a short entry to `worklog.md` (SOP-003-A03) after each work session, or more often when
 useful: what changed and who changed it, what is next, what is blocked, and items for the
@@ -89,3 +106,4 @@ and change only through a revision of this SOP.
 | SOP-003-A01 | Review package | [SOP-003-A01-review-package.md](SOP-003-A01-review-package.md) | `02_design/reviews/DR-nnn/package.md` |
 | SOP-003-A02 | Review minutes | [SOP-003-A02-review-minutes.md](SOP-003-A02-review-minutes.md) | `02_design/reviews/DR-nnn/minutes.md` |
 | SOP-003-A03 | Work log | [SOP-003-A03-worklog.md](SOP-003-A03-worklog.md) | `worklog.md` |
+| SOP-003-A04 | Findings list | [SOP-003-A04-findings.csv](SOP-003-A04-findings.csv) | `02_design/reviews/findings.csv` |

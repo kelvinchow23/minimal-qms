@@ -56,8 +56,10 @@ used.
    from a conversation; the author confirms it.
 2. **Change.** Make the change on a branch, limited to one ECR. Use the commit format in
    `AGENTS.md`.
-3. **Check.** CI runs on every change. A failed check blocks the change unless a deviation
-   is approved (section 9).
+3. **Check.** The checks are run on every change: by the agent before it asks for review,
+   or automatically (CI) where a team has set that up; minimalQMS ships none. The result is
+   shown with the change. A failed check blocks the change unless a deviation is approved
+   (section 9).
 4. **Review.** Small changes: PR review. Design changes and phase gates: formal review
    (SOP-003).
 5. **Approve.** The approver gives an explicit approval that meets section 7.

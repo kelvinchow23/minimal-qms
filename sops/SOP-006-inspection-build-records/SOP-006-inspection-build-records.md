@@ -76,7 +76,8 @@ is printed). Open `builds/B00n/build.yaml` then, and complete it before assembly
   and CAD version it was built from, and the QMS revision in use;
 - configuration: the revision of every made part and the firmware version;
 - serial numbers to be built (SOP-002 section 7); they may be added at assembly;
-- purchase lines bought for the build, and parts taken from stock with where they came from;
+- purchase lines bought for the build, and parts taken from stock with where they came from
+  and, where SOP-005 section 5a asks for one, the check that accepted them;
 - parts made in house: the sliced file or job, the machine (`EQ-nnn`) and the process it was
   qualified for (section 8), from the build's print log;
 - equipment (`EQ-nnn`) used for accept or reject decisions in this build;
@@ -99,6 +100,7 @@ revision, quantity, purchase line(s) (`P-nnnn`; parts of one PN pooled from seve
 list every line in the bin), and the sub-assembly's own serial number where it has one.
 Parts of the same PN may be pooled from several purchases unless a batch itself matters (a lot
 or date code that may need recalling); stock is labelled with the PN and its purchase lines.
+A part from stock with no purchase line is traced to its `from_stock` entry in `build.yaml`.
 *Basis: ISO 9001 §8.5.2 requires traceability only when it is a requirement; ISO 13485 makes it
 one for medical devices.*
 
@@ -135,7 +137,8 @@ is approved; the qualification belongs to no product:
 
 ## 9. Records
 `build.yaml`, `inspection.csv`, `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
-instructions and the inspection checks are controlled under SOP-001. CI checks that every
+instructions and the inspection checks are controlled under SOP-001. The checks (SOP-001
+section 6) confirm that every
 purchase line of a critical part (section 3) used in a build has passed inspection, and, where
 `trace.csv` is kept (section 6), that each of its lines refers to an existing purchase line.
 
