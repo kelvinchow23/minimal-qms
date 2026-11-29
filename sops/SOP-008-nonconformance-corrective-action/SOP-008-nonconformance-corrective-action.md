@@ -55,7 +55,7 @@ required:
 
 ## 6. Closure
 Close the NC when the disposition is complete and any corrective action is verified as
-effective. CI blocks gate G4 while any NC affecting the build has no disposition.
+effective. Gate G4 is not passed while any NC affecting the build has no disposition.
 *Basis: ISO §8.7.2, §10.2.2*
 
 ## Appendices

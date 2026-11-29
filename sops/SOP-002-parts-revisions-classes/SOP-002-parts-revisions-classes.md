@@ -60,6 +60,13 @@ A, B, C …, omitting I, O, Q, S, X and Z.
 - Firmware uses its version tag (e.g. `v1.2.0`) as the revision.
 - OTS parts have no internal revision; the manufacturer part number defines them. A
   replacement MPN that is not a drop-in substitute receives a new PN.
+- **Substitutes.** Replacing an exact part (Class A, or a BOM line marked `exact_part`),
+  including one that is no longer sold, is a design change (SOP-001). The approver decides
+  whether the replacement is a drop-in: same form, fit and function, checked against the
+  datasheet and, for a part the design is built around, on a unit. A drop-in keeps the PN
+  and is added to the BOM line's notes as `alt: <manufacturer> <MPN>`; anything else
+  receives a new PN. A line that is not an exact part needs no decision: any matching part
+  may be bought (section 6).
 
 A revision change follows SOP-001: everything that cites the part (BOMs, build documents,
 drawings) is updated in the same change.
@@ -111,7 +118,7 @@ column, so the purchaser knows which parts may come from anywhere:
 
 | Class | Items | Bought from |
 |---|---|---|
-| **A** | Parts where a wrong or fake part causes a real problem: safety (power supplies), measurement (sensors), certification (radio boards), and key components | An approved supplier (SOP-005) |
+| **A** | Parts where a wrong or fake part causes a real problem: safety (power supplies), measurement (sensors), certification (radio boards), and key components | An approved supplier (SOP-005), or stock accepted by a check (SOP-005 section 5a) |
 | **B** | Low-risk parts: hardware (screws, inserts, standoffs), cables, memory cards, passive adapter boards | Any supplier; the exact part where the design depends on it |
 | **C** | Consumables: glue, flux, solder, zip ties | Any source |
 
@@ -168,7 +175,7 @@ The variant, software and tag rules are a minimalQMS choice.*
   Organization-only parts, and parts whose price must not be public, are kept in a private
   OTS library with the same layout; their numbers start at 5001 (`docs/INTERFACES.md`).
 
-These records are controlled under SOP-001. CI checks that every BOM line refers to an
+These records are controlled under SOP-001. The checks (SOP-001 section 6) confirm that every BOM line refers to an
 existing PN with a class, that custom parts on a released BOM are released, and that bought
 items have a supplier.
 

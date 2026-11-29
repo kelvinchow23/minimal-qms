@@ -33,7 +33,7 @@ before the next stage starts. Gates are the stage reviews ISO 9001 refers to.
 | Build and verify | **G3** | Verified | Units built from the approved design and tested; results show the requirements are met (SOP-006, SOP-007); fixes found on the way are in the build document, and its revision is released (tagged, SOP-002 section 5) |
 | Release and close-out | **G4** | Released | Units released (SOP-007); lessons learned recorded, including errors made by agents; scorecard compiled (section 8) |
 
-`gates.yaml` lists the records each gate requires. CI blocks a gate with missing records.
+`gates.yaml` lists the records each gate requires. A gate is not passed with records missing.
 The gate checklists (SOP-004-A06) list the records and the questions answered at each gate.
 A gate that does not apply may be skipped, with the reason stated in `plan.yaml`.
 *Basis: ISO §8.3.2, §8.3.4, §8.6. The five gates are a minimalQMS choice.*

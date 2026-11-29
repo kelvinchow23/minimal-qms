@@ -77,6 +77,21 @@ minimalQMS choice.*
 
 *Basis: minimalQMS choice*
 
+## 5a. Parts already on hand
+A part taken from stock instead of bought is listed in the build's `stock.csv` with where it
+came from: a purchase line, a supplier and rough date, the original unit of an adopted design
+(SOP-004 section 7a), or `unknown`.
+- Stock from a recorded purchase or an approved supplier is used like a bought part.
+- Stock of a Class A or critical part whose source is unknown, or is not an approved supplier,
+  is accepted by a check instead of by its supplier: its markings match the exact part on the
+  BOM, it is undamaged, and it works in the unit's tests. The check and who made it are
+  recorded with the part in `build.yaml` (`from_stock`). No deviation is needed.
+- Class B and C stock needs no check beyond matching its BOM line.
+- Stock that cannot be shown to be the exact part is a different part (SOP-002 section 4).
+
+*Basis: ISO §8.4.2 (controls in proportion to the effect on the product). Accepting stock by a
+check is a minimalQMS choice.*
+
 ## 6. Prices
 - A price that is not public (a quote or a negotiated discount) must never be recorded in a
   public repo, issue or website.
