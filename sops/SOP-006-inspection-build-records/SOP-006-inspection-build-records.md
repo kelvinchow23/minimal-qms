@@ -117,12 +117,14 @@ is approved; the qualification belongs to no product:
 - **What is qualified:** the machine model, material and profile together (e.g. 3D printing on a
   Bambu Lab P1S, Bambu PETG HF, 0.20 mm Standard), not each machine. Machines of a qualified
   model are kept fit for use (maintenance and repairs logged against their `EQ-nnn`).
-- **How:** a standard test part, the same one for every machine, so results can be compared
-  (3DBenchy for 3D printing: size within ±0.3 mm of 60 × 31 × 48 mm, overhangs, bridges and the
-  chimney hole clean). A product's own parts do not qualify a process: their build checks show
-  the parts are right, not what the process can do. Record it in `qualifications.csv` in the
-  lab repository (SOP-006-A07), with the evidence kept there: the sliced file (it holds the
-  settings), the measured sizes with the instrument's `EQ-nnn`, and a photo.
+- **How:** standard test parts, the same for every machine, so results can be compared: one
+  measured with a simple instrument and one checked by eye. For 3D printing, printed together:
+  a 30 mm cube, each of its three sizes within ±0.2 mm of 30.0 mm with calipers; and a 3DBenchy
+  with clean overhangs and bridges, an open chimney hole and little stringing. A product's own
+  parts do not qualify a process: their build checks show the parts are right, not what the
+  process can do. Record it in `qualifications.csv` in the lab repository (SOP-006-A07), with
+  the evidence kept there: the sliced file (it holds the settings), the measured sizes with
+  the instrument's `EQ-nnn`, and a photo.
 - **Requalify** when the model, material, profile or nozzle size changes.
 - A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
   tested destructively) needs a validation plan instead (ISO §8.5.1 f).
