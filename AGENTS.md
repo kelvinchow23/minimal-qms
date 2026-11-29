@@ -33,7 +33,7 @@ names may differ from the GitHub names (e.g. this repo may be cloned as `mini-qm
 
 | Repo | What to read there |
 |---|---|
-| `minimal-qms` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `docs/ROADMAP.md`: what is planned. `sops/`: the procedures. |
+| `minimal-qms-rulebook` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `docs/ROADMAP.md`: what is planned. `sops/`: the procedures. |
 | `minimal-qms-ots-library` | OTS parts (`parts/CCC.csv`), project codes (`projects.csv`), part number allocation and purchasing tools (`tools/`). |
 | `minimal-qms-ots-library-private` | Private OTS parts (organization-only, or non-public prices), numbers from 5001. Read by the public library's tools when cloned beside it. Not every user has it. Never copy its contents into a public repo. |
 | `minimal-qms-playbook` | Public work instructions and agent skills, `skills/<name>/SKILL.md` (Fusion, Onshape, KiCad, assembly instructions, purchasing). Read the relevant skill before doing that kind of work. |
