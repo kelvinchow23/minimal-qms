@@ -86,7 +86,7 @@ public should not see. Products refer to it by ID or name and do not copy it.
 
 ```
 equipment.csv        SOP-007  instruments and production machines (EQ-nnn): kind, model, serial, calibration
-qualifications.csv   SOP-006  in-house processes qualified by machine model, material, profile (SOP-006-A07)
+qualifications.csv   SOP-006  in-house processes qualified by machine model, material family, profile (SOP-006-A07)
 suppliers.csv        SOP-005  approved suppliers: status, basis, evidence, certificate expiry
 suppliers_evidence/  SOP-005  certificate copies, distributor listings, questionnaires
 ```

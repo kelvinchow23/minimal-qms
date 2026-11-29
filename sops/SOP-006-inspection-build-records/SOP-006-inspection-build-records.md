@@ -114,9 +114,12 @@ Credentials are never stored in the repo.
 A part made in house (e.g. 3D printed) is checked like a bought one: its build checks show each
 part is right. The process that makes it is qualified once for the whole lab, the way a supplier
 is approved; the qualification belongs to no product:
-- **What is qualified:** the machine model, material and profile together (e.g. 3D printing on a
-  Bambu Lab P1S, Bambu PETG HF, 0.20 mm Standard), not each machine. Machines of a qualified
-  model are kept fit for use (maintenance and repairs logged against their `EQ-nnn`).
+- **What is qualified:** the machine model, material family and profile together (e.g. 3D
+  printing on a Bambu Lab P1S, PETG, 0.20 mm Standard), not each machine. A material family is
+  the kind of material (PLA, PETG, TPU, ASA or ABS): another brand, colour or variant in the
+  same family needs no new qualification, and the evidence names the exact material used.
+  Machines of a qualified model are kept fit for use (maintenance and repairs logged against
+  their `EQ-nnn`).
 - **How:** standard test parts, the same for every machine, so results can be compared: one
   measured with a simple instrument and one checked by eye. For 3D printing, printed together:
   a 30 mm cube, each of its three sizes within ±0.2 mm of 30.0 mm with calipers; and a 3DBenchy
@@ -125,7 +128,7 @@ is approved; the qualification belongs to no product:
   process can do. Record it in `qualifications.csv` in the lab repository (SOP-006-A07), with
   the evidence kept there: the sliced file (it holds the settings), the measured sizes with
   the instrument's `EQ-nnn`, and a photo.
-- **Requalify** when the model, material, profile or nozzle size changes.
+- **Requalify** when the model, material family, profile or nozzle size changes.
 - A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
   tested destructively) needs a validation plan instead (ISO §8.5.1 f).
 *Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
