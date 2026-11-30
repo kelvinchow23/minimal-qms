@@ -87,10 +87,20 @@ human for approval.
 ## Time tracking
 
 At the end of each work session, add the session's time to the `worklog.md` entry: your own
-working time per activity, and the human's hands-on time per activity. Ask the human for
-theirs in one short question; do not estimate it for them. Activities: `planning`,
-`requirements`, `design`, `part_selection`, `purchasing`, `documentation`, `review`, `build`,
-`test`, `release`. At G4, compile the entries into `00_planning/scorecard.csv`.
+working time and the human's hands-on time, per activity.
+
+- **Estimate the human's time from the session; do not ask for it each time.** Each of their
+  messages counts the wait since your last output, up to 5 minutes; a longer wait means they
+  were away. Add bench time they mention. State it in one line as a range, and use their
+  number when they give one. If your tool keeps no message times, ask in one short question.
+- **Split product time from QMS time,** for your time and theirs. Work on this product goes
+  under its activity. Work on minimalQMS itself (procedures, skills, the parts library, the
+  lab repository, tools) goes under `qms` and stays out of the scorecard. Which one a stretch
+  of the session was is your reading of its topic: say so, so the human can correct it.
+
+Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`,
+`documentation`, `review`, `build`, `test`, `release`. At G4, compile the product entries into
+`00_planning/scorecard.csv`.
 
 ## Conventions
 
