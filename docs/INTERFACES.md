@@ -91,7 +91,8 @@ public should not see. Products refer to it by ID or name and do not copy it.
 
 ```
 equipment.csv        SOP-007  instruments and production machines (EQ-nnn): kind, model, serial, calibration
-qualifications.csv   SOP-006  in-house processes qualified by machine model, material family, profile (SOP-006-A07)
+qualifications.csv   SOP-006  register of in-house process qualifications (QUAL-nnn) by machine model, material family, profile (SOP-006-A07)
+qualifications/QUAL-nnn/  SOP-006  qualification record (SOP-006-A09), sliced file and photo
 suppliers.csv        SOP-005  approved suppliers: status, basis, evidence, certificate expiry
 suppliers_evidence/  SOP-005  certificate copies, distributor listings, questionnaires
 ```
@@ -119,6 +120,7 @@ product needs them).
 | `B00n` | Build | SOP-006 | `B002` |
 | `TP-nnn` | Test procedure | SOP-007 | `TP-001` |
 | `EQ-nnn` | Test or measuring equipment | SOP-007 | `EQ-003` |
+| `QUAL-nnn` | Process qualification (lab repository) | SOP-006 | `QUAL-002` |
 | `NC-nnn` | Nonconformance | SOP-008 | `NC-005` |
 
 IDs are never reused. Numbers are zero-padded so they sort correctly.
