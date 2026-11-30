@@ -39,6 +39,13 @@ iteration 2. Iteration 2's repo can be set up by hand from the SOP appendices in
 
 ## After rev A (each written just before it's needed)
 
+- **Control of work instructions (SOP-001):** SOP-001 sets the rules for the playbook's work
+  instructions: they change by a human-merged PR, never contradict an SOP, and are released
+  by tagging the playbook as a whole (e.g. `playbook-rev-A`) rather than by a letter per
+  skill. Product repos record the playbook version they were built under, next to
+  `qms_rev` in `plan.yaml`. Until then the playbook's interim rule applies (its AGENTS.md,
+  rule 3): draft skills stay rev A.
+
 - **Guided mode:** per-gate question sets that the agent uses to lead a developer without
   a quality background through the process (what could go wrong, how will it be
   tested, is this a new revision or a new part, what did we learn). Likely lives in the
