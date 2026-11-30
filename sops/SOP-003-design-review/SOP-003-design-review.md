@@ -93,8 +93,11 @@ is a minimalQMS choice.*
 The agent adds a short entry to `worklog.md` (SOP-003-A03) after each work session, or more often when
 useful: what changed and who changed it, what is next, what is blocked, and items for the
 next review. The entry also records the time spent in the session, by activity (SOP-004
-section 8): the agent's working time, and the human's hands-on time as stated by the human
-when the agent asks. No other reply is required.
+section 8): the agent's working time, and the human's hands-on time. The agent estimates the
+human's time from the session's own record (e.g. the times of the human's messages), states
+it, and the human corrects it; where there is no such record, the agent asks. Time spent on
+the QMS itself (procedures, work instructions, the parts library, the lab repository, tools)
+is entered apart from the product's time. No other reply is required.
 *Basis: minimalQMS choice. Supports ISO §7.1.6.*
 
 ## Appendices

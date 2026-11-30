@@ -161,7 +161,9 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 
 `planning`, `requirements`, `design`, `part_selection`, `purchasing`, `documentation`,
 `review`, `build`, `test`, `release`. Time entries in `worklog.md` and rows in
-`scorecard.csv` use these names.
+`scorecard.csv` use these names. Time spent on the QMS itself (procedures, work instructions,
+the parts library, the lab repository, tools) is entered in `worklog.md` as `qms`; it is not
+an activity of the product and has no scorecard row.
 
 ## Shared columns
 

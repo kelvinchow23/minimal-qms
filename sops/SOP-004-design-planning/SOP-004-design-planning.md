@@ -151,7 +151,9 @@ minimalQMS choice.*
 Each iteration has a scorecard (`00_planning/scorecard.csv`, SOP-004-A05), compiled by the
 agent at G4 from the time entries in `worklog.md`. For each activity it shows the agent's
 time, the human's hands-on time, and the human's estimate of the time the activity would
-have taken without agents. The scorecard is reviewed with the lessons learned at G4.
+have taken without agents. Only time spent on the product counts: time spent on the QMS
+itself is entered apart in `worklog.md` (SOP-003 section 7) and is not a scorecard row. The
+scorecard is reviewed with the lessons learned at G4.
 *Basis: minimalQMS choice. Supports ISO §9.1 (monitoring and measurement).*
 
 ## 9. Build package
