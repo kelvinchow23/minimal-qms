@@ -128,7 +128,17 @@ was built under, and `copier update` picks up newer versions later as a reviewab
 
 ## Showcases
 
-- Photoreactor: [kelvinchow23/photo-reactor](https://github.com/kelvinchow23/photo-reactor)
+Real lab hardware run through minimalQMS, each in its own repo:
+
+- **Lab sensor node** (pilot): a new design taken from scope to a built and tested unit,
+  used to build minimalQMS itself.
+  [kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node](https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node)
+- **Photoreactor:** an existing design adopted as revision A, then a second iteration.
+  [kelvinchow23/photo-reactor](https://github.com/kelvinchow23/photo-reactor)
+- **Plate-RESORT:** an existing lab storage system, adopted with a base and tower variants.
+  [AccelerationConsortium/plate-RESORT](https://github.com/AccelerationConsortium/plate-RESORT)
+
+Planned: a six-vial mixer (repo not created yet).
 
 ## Status
 
