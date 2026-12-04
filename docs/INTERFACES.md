@@ -19,8 +19,8 @@ worklog.md                      SOP-003  check-ins and notable working decisions
 02_design/
   reviews/DR-nnn/               SOP-003  package, minutes, transcript, visuals
   reviews/findings.csv          SOP-003  every finding about the product, with its decision (F-nnn)
-  as_found/                     SOP-004  adopted designs only: the design as found (photos,
-                                         CAD copy, documents), kept unedited, and
+  as_found/                     SOP-004  adopted designs only: the design as found (CAD
+                                         copy, documents, photos if any), kept unedited, and
                                          inventory.csv (SOP-004-A07)
   build_document/               SOP-006  sources of each build document: steps, pictures,
                                          bom.csv, inspection_checks.csv, CAD/ECAD exports
