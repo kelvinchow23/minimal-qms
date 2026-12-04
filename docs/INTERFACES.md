@@ -26,6 +26,7 @@ worklog.md                      SOP-003  check-ins and notable working decisions
                                          bom.csv, inspection_checks.csv, CAD/ECAD exports
   test_procedures/TP-nnn.md     SOP-007  test procedure and analysis sources, test tools
   software/                     SOP-004  software and firmware source
+  future_improvements.csv       SOP-004  FI-nnn: what could be better and can wait
 03_build_package/               SOP-004  the build documents only, flat (no subfolders)
   <PN>_assembly_instructions_rev_<X>.pdf               SOP-006  build document: the assembly instruction
   <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: BOM for ordering
@@ -36,6 +37,8 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   <PN>-A05_incoming_rev_<X>.pdf/.csv SOP-006 appendix: incoming
                                          inspection record, one per delivery
   <PN>-A06_software_rev_<X>.zip  SOP-004  appendix: released software or firmware (from G3)
+04_user_documents/              SOP-004  what goes with a unit; not needed to build it
+  <PN>_operating_and_service_guide_rev_<X>.md  SOP-004  outline at G2, completed at G3, issued at G4
 qms/
   forms/                        all     copies of every SOP appendix (replaced by copier update)
   qms-findings.csv              -       findings about minimalQMS itself, raised in this product
@@ -115,6 +118,7 @@ product needs them).
 | `G0`–`G4` | Gates | SOP-004 | `G2` |
 | `REQ-nnn` | Requirement | SOP-004 | `REQ-007` |
 | `RISK-nnn` | Risk (FMEA line) | SOP-004 | `RISK-003` |
+| `FI-nnn` | Future improvement | SOP-004 | `FI-002` |
 | `P-nnnn` | Purchase line | SOP-005 | `P-0042` |
 | `B00n` | Build | SOP-006 | `B002` |
 | `TP-nnn` | Test procedure | SOP-007 | `TP-001` |
@@ -155,7 +159,7 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 | G1 | Requirements reviewed | Formal review (SOP-003) |
 | G2 | Design freeze | Formal review; build document approved for build (SOP-002 section 5) |
 | G3 | Verified | Formal review of build and test results; build document released, tagged (SOP-002, SOP-006, SOP-007) |
-| G4 | Released | Formal review: units released, lessons learned (SOP-007) |
+| G4 | Released | Formal review: units released with the operating and service guide; future improvements listed (SOP-007) |
 
 ## Scorecard activities (SOP-004 section 8)
 

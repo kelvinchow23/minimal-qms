@@ -84,6 +84,6 @@ These mostly affect the management layer, which comes after rev A:
   proportionate to impact.
 - **6.3:** planning of changes is expanded.
 - **7.1.6:** organizational knowledge is retained, applied and shared. The git history,
-  review minutes and lessons learned largely cover this.
+  review minutes and future improvements lists largely cover this.
 - **9.2.2:** each audit needs defined objectives.
 - **9.3:** new management-review inputs.
