@@ -82,10 +82,11 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 - [ ] Cost: were prices refreshed, and is the BOM cost per unit stated in the README with
       its date and any parts on request (SOP-005 section 6)? The cost is with every part
       bought new; say so if a build took parts from stock.
-- [ ] Project page (README): would someone who has never seen the project know what it is,
-      why they would build one, what it looks like (a picture of the released design and a
-      photo of a real unit), how to build it (links to each file of the build package) and
-      what it costs (short BOM with a total)? Is the status table current?
+- [ ] Project page (README): would someone who has never seen the project know what it is
+      and what its results are good for, what it looks like (a picture of the released
+      design), how to build it (a link to each file of the build package), which tools and
+      equipment they need, and what it costs (short BOM with a total)? Are the
+      specifications, the status table and the lessons learned current?
 
 ## G4 Released
 
