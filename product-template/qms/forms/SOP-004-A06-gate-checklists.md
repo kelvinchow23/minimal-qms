@@ -23,7 +23,10 @@ section 6a) raised so far is decided or deferred.
 - [ ] What is in scope, and what is explicitly out?
 - [ ] What is made in-house, and what is bought?
 - [ ] Who approves, and who builds?
-- [ ] For a new iteration: which ECRs and future improvements does it address?
+- [ ] For a new iteration (SOP-004 section 7): why is it an iteration and not a single change
+      request (which trigger)? Which release does it start from, and which ECRs,
+      nonconformances and future improvements does it take up? Is the finished iteration's
+      plan and scorecard moved to `00_planning/history/`, with its row in the history list?
 - [ ] For an existing design being adopted (SOP-004 section 7a): what exists and where (CAD,
       built units, documents), what is missing, and is the design as found kept unedited?
       Is the as-found inventory started?
@@ -69,6 +72,9 @@ exported before the review; the operating and service guide in outline. Software
       available? Are differences between the unit and the CAD decided?
 - [ ] For a later iteration: what changed since the last release, does it affect units
       already built, and is each change a new revision or a new part (SOP-002)?
+- [ ] For a later iteration, the impact pass: is every requirement, risk and test marked as
+      affected (back to not verified) or carried with its result and revision? Has the person
+      confirmed the list? Which parts and documents get a new revision?
 
 ## G3 Verified
 

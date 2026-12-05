@@ -54,7 +54,8 @@ used.
 ## 6. Change procedure
 1. **Request.** Raise an ECR stating what should change and why: one line in the product's
    ECR register, `00_planning/ecrs.csv` (SOP-001-A05), numbered `ECR-nnn` in the project's own
-   sequence, with the person's words that asked for it. A GitHub issue (SOP-001-A01) may hold
+   sequence, with the person's words that asked for it and, for a change to a released design, the route
+   it takes (`ecr`, `iteration` or `new part`, SOP-004 section 7). A GitHub issue (SOP-001-A01) may hold
    the discussion; the register line names it. An agent may draft the ECR from a conversation;
    the author confirms it.
 2. **Change.** Make the change on a branch, limited to one ECR. Use the commit format in
