@@ -31,6 +31,7 @@ STARTERS = {
     "SOP-004-A04-risks.csv": "01_requirements/risks.csv",
     "SOP-004-A05-scorecard.csv": "00_planning/scorecard.csv",
     "SOP-004-A09-future-improvements.csv": "02_design/future_improvements.csv",
+    "SOP-004-A10-redlines.csv": "02_design/build_document/redlines.csv",
     "SOP-006-A05-inspection-checks.csv": "02_design/build_document/inspection_checks.csv",
 }
 

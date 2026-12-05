@@ -115,11 +115,16 @@ product needs them).
 | `DEV-nnn` | Deviation | SOP-001 | `DEV-001` |
 | `DR-nnn` | Formal design review | SOP-003 | `DR-004` |
 | `A-nnn` | Action from a review | SOP-003 | `A-012` |
-| `F-nnn` | Finding about the product | SOP-003 | `F-007` |
+| `F-nnn` | Finding about the product. A project may prefix where it was raised (`G2R-3`: the G2 review; `B001-C1`: build B001's check) | SOP-003 | `F-007` |
 | `G0`–`G4` | Gates | SOP-004 | `G2` |
 | `REQ-nnn` | Requirement | SOP-004 | `REQ-007` |
 | `RISK-nnn` | Risk (FMEA line) | SOP-004 | `RISK-003` |
 | `FI-nnn` | Future improvement | SOP-004 | `FI-002` |
+| `RL-nnn` | Redline: a correction to a build document found while building | SOP-004 | `RL-007` |
+| `AN-nnn` | Analysis that verifies a requirement without a test | SOP-007 | `AN-001` |
+| `<PN>-A01` to `-A06` | Appendix of a build document: A01 BOM, A02 make files, A03 test, A04 traveller, A05 incoming inspection, A06 software | SOP-004 section 9 | `PRX-A-0001-A03` |
+| `A1`, `B4`, `H2`, `W1` | BOM line reference (`ref`): A custom part, B bought part, H hardware, W wire | SOP-002 | `B4` |
+| `Qn` | Finding about minimalQMS itself, raised by a project | `qms/qms-findings.csv` | `Q12` |
 | `P-nnnn` | Purchase line | SOP-005 | `P-0042` |
 | `B00n` | Build | SOP-006 | `B002` |
 | `TP-nnn` | Test procedure | SOP-007 | `TP-001` |
@@ -128,6 +133,21 @@ product needs them).
 | `NC-nnn` | Nonconformance | SOP-008 | `NC-005` |
 
 IDs are never reused. Numbers are zero-padded so they sort correctly.
+
+A reader of a product repo does not see this file. Every product therefore carries a "Key to
+the numbers" in its project tracker (`tools/lifecycle.py`), linked from its README; the tracker
+tool holds the reader's copy of this table and is changed with it.
+
+### Status words
+The tracker colours a record by the first word of its `status`:
+
+| Starts with | Means | Shown as |
+|---|---|---|
+| `closed`, `approved`, `incorporated`, `accepted`, `released`, `pass` | finished | done |
+| `open` | work to do | open |
+| `needs ...`, `not decided`, `not verified`, `fail` | a person must decide | needs a decision |
+| `later: <what closes it>`, `waiting ...` | decided; closed by later work (carried forward) | later |
+| `transferred`, `out of scope`, `superseded`, `rejected`, `dropped` | not part of this release | dropped |
 
 ## Release file names (SOP-002 section 4)
 
