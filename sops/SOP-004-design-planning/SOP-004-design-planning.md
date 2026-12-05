@@ -120,8 +120,9 @@ records `origin: existing`. The aim of the first iteration is a package the unit
 rebuilt from, not a better design: improvements are noted for a later iteration, unless the
 unit cannot be rebuilt without them.
 - **Keep what was found.** Before anything is changed, the existing state is recorded and
-  kept unedited in `02_design/as_found/`: photos of the built unit, the CAD as found (a copy,
-  or a marked version in the CAD tool), and any documents that came with it.
+  kept unedited in `02_design/as_found/`: the CAD as found (a copy, or a marked version in
+  the CAD tool) and any documents that came with it. Photos of the built unit are
+  recommended where one is available.
 - **G0, scope:** what exists and where (CAD, units, documents, who built it), what is missing,
   and what done means (how many units are rebuilt). The as-found inventory (SOP-004-A07) is
   started: every part of the unit and every component in the CAD, each marked as modelled,
