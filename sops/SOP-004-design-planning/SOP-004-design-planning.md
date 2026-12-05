@@ -84,6 +84,24 @@ PR with a one-line reason; earlier targets remain in the git history.
   verifies the controls.
 
 Both are frozen at G1. Later changes follow SOP-001.
+
+**Items and the scope of a release.** A product may be more than one item, each released by
+itself (e.g. the hardware, and the software that runs on it). `plan.yaml` lists the items and
+says which ones this project releases (`releases`). Every requirement names its item (`item`).
+At G3 only the requirements of the items being released are verified and counted; the
+requirements, risks and findings of an item that is not being released are shown apart, marked
+as out of scope, and never as verified.
+
+**Every risk has an end status at G3.** The `status` of a risk starts as `open` and ends as one
+of the following, each followed by the date and the evidence:
+- `closed`: the control is in the design or the documents, and the requirement, test or check
+  that verifies it passed;
+- `accepted`: the control did not remove the risk, or there is none; a named person accepted
+  what remains, and the user is told where it matters (operating and service guide);
+- `transferred`: the risk belongs to an item that this project does not release; it goes with
+  that item.
+A risk still `open` at the G3 review is a decision for that review. A product is not released
+with an open risk.
 *Basis: ISO §8.3.3, §6.1.2. The FMEA format is a minimalQMS choice.*
 
 ## 6. Passing a gate
@@ -202,6 +220,15 @@ revision and is reviewed in the existing gate reviews; it has no gate or approva
   one is needed, what normal operation looks like, and the service steps as tried on a unit.
 - **G4, issued:** released with the units, under the product's revision.
 
+**Redlines.** A correction to a build document found while building or testing is a redline:
+one line in `02_design/build_document/redlines.csv` (SOP-004-A10, `RL-nnn`) with the date, where
+it is, the old text, the new text, the reason and who raised it. The corrections are collected
+during the build and the documents are regenerated once, at its end. The redline is delivered
+as a marked-up PDF of each document as the build started from it, every correction in red with
+its number and date, beside the released document that includes them
+(`tools/redline_pdf.py`). A name or value that a released document states (e.g. a hostname
+format) and that changes afterwards is a redline too.
+
 Something found in a build or test goes to one of three places. What must change before
 release is corrected through the record that already exists for it: an ECR (SOP-001), a fix to
 the build document (SOP-002 section 5), or a nonconformance (SOP-008). What is acceptable
@@ -210,6 +237,16 @@ provided the user knows about it is a condition of use, and goes in this guide (
 improvements list (section 11).
 *Basis: ISO §8.3.5 (design outputs include what is needed for the product's safe and proper
 use), §8.5.1, §8.5.5. The single short guide is a minimalQMS choice.*
+
+## 10a. After the last gate: status and what is next
+When G4 is passed, `plan.yaml` gets `next`: one to three plain sentences on what comes next
+(the release tag, a next iteration and what it takes up, or nothing planned). The project page
+and the tracker then state "Released: <PN> revision <X>, <date>", what the release covers, and
+what is next. A record that was decided at the release review but is closed by later work (a
+nonconformance corrected at the next build, a finding for the next revision) has the status
+`later: <what closes it>`. It is carried forward; it is not an open problem and does not need
+a decision.
+*Basis: ISO §8.3.2, §8.3.5. The status words are a minimalQMS choice.*
 
 ## 11. Future improvements
 `02_design/future_improvements.csv` (SOP-004-A09) lists what the product could do better
@@ -235,3 +272,4 @@ and change only through a revision of this SOP.
 | SOP-004-A07 | As-found inventory (adopted designs) | [SOP-004-A07-as-found-inventory.csv](SOP-004-A07-as-found-inventory.csv) | `02_design/as_found/inventory.csv` |
 | SOP-004-A08 | Operating and service guide | [SOP-004-A08-operating-and-service-guide.md](SOP-004-A08-operating-and-service-guide.md) | `04_user_documents/<PN>_operating_and_service_guide_rev_<X>.md` |
 | SOP-004-A09 | Future improvements | [SOP-004-A09-future-improvements.csv](SOP-004-A09-future-improvements.csv) | `02_design/future_improvements.csv` |
+| SOP-004-A10 | Redlines | [SOP-004-A10-redlines.csv](SOP-004-A10-redlines.csv) | `02_design/build_document/redlines.csv` |

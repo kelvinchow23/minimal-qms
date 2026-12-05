@@ -32,6 +32,8 @@ section 6a) raised so far is decided or deferred.
 
 **Questions**
 - [ ] Is each requirement measurable, with a number or a clear pass or fail?
+- [ ] Does each requirement name its item (hardware, software), and does the plan say which
+      items this project releases?
 - [ ] Does each requirement have a verification method (test, inspection, analysis or review)?
 - [ ] Are the operating environment, power, safety and applicable standards covered?
 - [ ] What could go wrong in use, in the build or with a supplier? Does each serious risk
@@ -76,6 +78,11 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 - [ ] Was the test equipment fit for use, with calibration in date?
 - [ ] Where a unit is traced, does its trace record resolve to inspected parts?
 - [ ] Did anything pass but behave unexpectedly, and is it recorded?
+- [ ] Risks: does every risk have an end status with its date and evidence: closed, accepted
+      (by whom) or transferred to an item that is not released? A risk still open is a decision
+      for this review; the product is not released with an open risk.
+- [ ] Scope: are the requirements, risks and findings of an item that is not released shown
+      apart, as out of scope, and not counted?
 - [ ] Is every condition of use found while building and testing in the operating and service
       guide, with a label on the unit where one is needed? Were the service steps tried on a unit?
 - [ ] For an adopted design: was the unit rebuilt from the package alone, and is everything
@@ -109,7 +116,12 @@ and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 
 **Questions**
 - [ ] Is every unit released or dispositioned, and labelled?
-- [ ] Are open NCs and review actions closed or carried forward?
+- [ ] Are open NCs and review actions closed or carried forward? Does each carried item say
+      `later:` and what closes it, so it does not read as an open problem?
+- [ ] Does `plan.yaml` say what comes next (`next`), and does the project page state
+      "Released: <PN> revision <X>, <date>", what the release covers and what is next?
+- [ ] Would the approver, reading only the project page and the tracker, see that the product
+      is released, with nothing open that looks like a blocker?
 - [ ] What went well, what went wrong, and where was the AI wrong?
 - [ ] What should the next iteration change? Is each in the future improvements list, or
       raised as an ECR?

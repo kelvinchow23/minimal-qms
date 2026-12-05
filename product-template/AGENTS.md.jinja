@@ -84,6 +84,18 @@ human for approval.
    quickly, even several in one session, but always in order, each with its record and
    approval.
 
+## Project page and tracker
+
+- `tools/lifecycle.py` writes the project tracker (`lifecycle.html`) from the records: status and what is next, the
+  gate timeline, what needs a decision, what is carried forward, requirements and risks, builds, and a key to every
+  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every change to `main` (the
+  human turns Pages on once: repository Settings, Pages, source "GitHub Actions"). Run the tool before a gate review
+  and read the page as the approver would: nothing may look open that is not.
+- `tools/redline_pdf.py` writes the marked-up redline PDFs after a build (SOP-004 section 10).
+- Keep the records in the words the tracker reads (minimalQMS `docs/INTERFACES.md`, "Status words"): at G3 every risk
+  ends `closed`, `accepted` or `transferred`; a carried item says `later: <what closes it>`; at G4 `plan.yaml` gets
+  `next`.
+
 ## Time tracking
 
 At the end of each work session, add the session's time to the `worklog.md` entry: your own
