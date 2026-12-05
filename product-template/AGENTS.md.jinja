@@ -109,7 +109,12 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
   Tools and equipment, Bill of materials (BOM), Specifications, Status, and Lessons learned and
   future improvements. Keep those sections, headings and order, update them at every gate, and
   tell the human what you changed so they can correct it. Do not argue for the product or
-  describe minimalQMS there. More sections may follow.
+  describe minimalQMS there. No heading without content, and no scorecard there: time is kept
+  in `00_planning/scorecard.csv`. More sections may follow.
+- **Say how far a person has checked each document you wrote.** In the project page's Build
+  table: not reviewed by a person, read, reviewed in detail, or used, from what the human said
+  or the build records show. Ask at each gate; never assume a document was read because a
+  review that lists it was approved.
 - Tools: MCAD is {{ mcad_tool }}, ECAD is {{ ecad_tool }}. Design sources live in `02_design/`;
   `03_build_package/` holds only the build documents, flat: `<PN>_assembly_instructions_rev_<X>.pdf` and its
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,

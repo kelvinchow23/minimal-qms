@@ -131,7 +131,10 @@ was built under, and `copier update` picks up newer versions later as a reviewab
 Real lab hardware run through minimalQMS, each in its own repo:
 
 - **Lab sensor node** (pilot): a new design taken from scope to a built and tested unit,
-  used to build minimalQMS itself.
+  used to build minimalQMS itself. First iteration: 12 days from approved scope to two tested
+  units and a released revision A, with about 7 hours of the engineer's time and at least
+  29 hours of agent time (the agent's last two days were not tallied; both figures include
+  work on minimalQMS itself). Source: `00_planning/scorecard.csv` in that repo.
   [kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node](https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node)
 - **Photoreactor:** an existing design adopted as revision A, then a second iteration.
   [kelvinchow23/photo-reactor](https://github.com/kelvinchow23/photo-reactor)

@@ -4,7 +4,9 @@
      the key ones: keep them, in this order and with these headings, and keep them current (the
      agent updates them at every gate; a person corrects them). Other sections may follow.
      Write objectively: say what the product is and does. Do not argue for it or describe
-     minimalQMS here. -->
+     minimalQMS here. No heading without content: each section below is written out when its
+     gate fills it, and until then it stays in this comment. Time and cost of the development
+     (the scorecard) are kept in 00_planning/scorecard.csv, not on this page. -->
 
 <!-- Picture first: a render of the current design; at G3, a render of the released design. -->
 ![{{ project_name }}](02_design/build_document/images/finished.png)
@@ -14,43 +16,6 @@
      measurements for monitoring; not calibrated). Written at G0, corrected at G3. -->
 {{ description }}
 
-## Build
-<!-- From G2 (approved for build), updated at G3 (released): the revision and its date, then one
-     row per document of the build package, each linking its file in 03_build_package/. After
-     the release is tagged, also link the GitHub Release, which carries the same files. -->
-Not yet buildable: the design is at Scope (G0).
-
-| Document | File |
-|---|---|
-| Assembly instructions | |
-| A01 Bill of materials | |
-| A02 Make files | |
-| A03 Test procedure | |
-| A04 Build traveller | |
-| Operating and service guide | |
-
-## Tools and equipment
-<!-- From G2: every tool, machine and facility needed to make, build and test one unit (printer
-     and material, hand tools with sizes, soldering, computer and software, network, test
-     equipment). Take it from the assembly instructions and the test procedure. Someone who
-     lacks one of these cannot build the product, so leave nothing out. -->
-
-## Bill of materials (BOM)
-<!-- From G2, refreshed at G3: a short BOM, one row per part, with the cost per unit in CAD
-     when every part is bought new, the price dates, and a total. A part whose price is not
-     public says "on request" (SOP-005 section 6); a made part says "not priced" unless it was
-     costed. Take the numbers from the OTS library's bom_cost.py, not by hand. Link A01. -->
-
-| Part | Qty | Cost |
-|---|---|---|
-| | | |
-| **Total** | | |
-
-## Specifications
-<!-- After G1, from 01_requirements/requirements.yaml: 4 to 8 lines. Name the main bought
-     modules (sensors, controller) and link each to its manufacturer's page. At G3 add what
-     the built units showed that a user must know (e.g. a reading that runs high). -->
-
 ## Status
 
 | | |
@@ -58,18 +23,68 @@ Not yet buildable: the design is at Scope (G0).
 | Current stage | Scope (G0) |
 | Released revision | none yet |
 | Units built | 0 |
-| Scope of the release | <!-- hardware, software, or both; and what is not released --> |
-| Known limits | <!-- what was not tested, or not built as written --> |
-| Project tracker | <!-- link to the published lifecycle tracker, when there is one --> |
 
-<!-- At G3: a photo of real units, from builds/B00n/. -->
+<!-- SECTIONS TO ADD, in this order, each when its gate fills it. "## Status" stays after
+     "## Specifications".
+
+## Build
+     From G2 (approved for build), updated at G3 (released): the revision and its date, then one
+     row per document of the build package, each linking its file in 03_build_package/. After the
+     release is tagged, also link the GitHub Release, which carries the same files.
+     The "Human review" column says how far a person has checked each document, because an agent
+     drafts them. Use these words, with what was done:
+       Not reviewed by a person  - nobody has read it
+       Read                      - a person read it through
+       Reviewed in detail        - a person checked it line by line and their corrections are in
+       Used                      - a person built, ordered or tested from it (say how many units)
+     Write only what the person said or what the build records show. Never raise a level by
+     inference: an approval of a review that lists a document is not a review of that document.
+     A document meant for a person to follow (instructions, test procedure, user guide) that is
+     "Not reviewed by a person" says so in bold, here and in the document itself.
+
+| Document | File | Human review |
+|---|---|---|
+| Assembly instructions | | |
+| A01 Bill of materials | | |
+| A02 Make files | | |
+| A03 Test procedure | | |
+| A04 Build traveller | | |
+| Operating and service guide | | |
+
+## Tools and equipment
+     From G2: every tool, machine and facility needed to make, build and test one unit (printer
+     and material, hand tools with sizes, soldering, computer and software, network, test
+     equipment). Take it from the assembly instructions and the test procedure. Someone who
+     lacks one of these cannot build the product, so leave nothing out.
+
+## Bill of materials (BOM)
+     From G2, refreshed at G3: a short BOM, one row per part, with the cost per unit in CAD
+     when every part is bought new, the price dates, and a total. A part whose price is not
+     public says "on request" (SOP-005 section 6); a made part says "not priced" unless it was
+     costed. Take the numbers from the OTS library's bom_cost.py, not by hand. Link A01.
+
+| Part | Qty | Cost |
+|---|---|---|
+| **Total** | | |
+
+## Specifications
+     After G1, from 01_requirements/requirements.yaml: 4 to 8 lines. Name the main bought
+     modules (sensors, controller) and link each to its manufacturer's page. At G3 add what
+     the built units showed that a user must know (e.g. a reading that runs high).
+
+## Status (rows to add at G3)
+| Scope of the release | hardware, software, or both; and what is not released |
+| Known limits | what was not tested, or not built as written |
+| Project tracker | link to the published lifecycle tracker, when there is one |
+     Then a photo of real units, from builds/B00n/.
 
 ## Lessons learned and future improvements
-<!-- From the first build on: one row per line of 02_design/future_improvements.csv (FI-nnn):
-     what was observed and the suggested change. Link the file. -->
+     From the first build on: one row per line of 02_design/future_improvements.csv (FI-nnn):
+     what was observed and the suggested change. Link the file.
 
 ## Repository contents
-<!-- One row per kind of record and its folder, for someone looking for a file. -->
+     One row per kind of record and its folder, for someone looking for a file.
+-->
 
 ---
 Developed with [minimalQMS](https://github.com/kelvinchow23/minimal-qms-rulebook). Project code `{{ project_code }}`.

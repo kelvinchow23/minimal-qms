@@ -86,7 +86,12 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
       and what its results are good for, what it looks like (a picture of the released
       design), how to build it (a link to each file of the build package), which tools and
       equipment they need, and what it costs (short BOM with a total)? Are the
-      specifications, the status table and the lessons learned current?
+      specifications, the status table and the lessons learned current? Is there no heading
+      without content?
+- [ ] Human review: for each document a person is meant to follow (assembly instructions,
+      test procedure, operating and service guide), has the person said how far they checked
+      it (not reviewed, read, reviewed in detail, used), and does the project page say so in
+      their words? A document nobody has read is released marked "Not reviewed by a person".
 
 ## G4 Released
 
