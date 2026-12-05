@@ -5,3 +5,7 @@
   source: "<customer / standard / internal>"
   verification: test
   verified_by: TP-001     # test procedure, review or analysis reference
+  # Filled at G3, from the release review as approved (the requirement itself does not change):
+  result: null            # pass / fail / not verified
+  result_note: null       # which units, which steps, or why it is not verified
+  evidence: null          # path of the record that shows it
