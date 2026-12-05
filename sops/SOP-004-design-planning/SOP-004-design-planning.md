@@ -131,16 +131,62 @@ a rebuild or retest. G3 is passed only when the results meet the requirements.
 *Basis: ISO §8.3.4, §8.3.5. Passing gates in quick succession is a minimalQMS choice.*
 
 ## 7. Iterations
-Development repeats in iterations. Each iteration starts at G0 from the last released
-revisions and passes the gates again.
-- **Inputs:** the future improvements list (section 11), nonconformances (SOP-008), feedback from use, and open
-  ECRs. G0 records which ECRs the iteration covers.
+Development repeats in iterations. Each iteration starts at G0 from the last release and
+passes the gates again, for what it changes. *This section has not yet been run on a second
+iteration of a real project; expect corrections.*
+
+**Which route a change takes.** A change to a released design takes one of three routes. The
+agent proposes the route when the change request is raised, naming the reason; the person
+confirms; the route is recorded on the ECR line (`route`).
+
+| Route | When | What is done |
+|---|---|---|
+| `ecr` (no gates) | The change stays inside the approved requirements, and the tests that exist can show it works: a fix to a part, an equivalent component, a correction to a document. | SOP-001 alone: ECR, review, a new revision of what changed, the affected tests run again. |
+| `iteration` | Any one of the triggers below. | Kick-off at G0, then the gates the change touches. |
+| `new part` | The result is not interchangeable with the released one, or serves a different use. | A new part number (SOP-002 section 4), and a new project where the product itself is different. |
+
+A change starts an iteration when any one of these is true:
+1. **The requirements change:** one is added, removed, or its limit changes.
+2. **A new risk appears, or a closed one reopens.**
+3. **Verification has to be redesigned:** the existing tests cannot show the change works.
+4. **Changes are bundled:** three or more go in together, or fewer that affect each other.
+5. **An item is released for the first time** (e.g. the software).
+
+These do not start one by themselves: a failed build (the iteration stays in build-and-verify
+until it passes, section 6), a part replaced by a drop-in alternate, a redline, or a problem
+found in use that one fix inside the requirements resolves.
+
+**Kick-off.** One pull request at G0:
+1. Move the finished iteration's `plan.yaml` and `scorecard.csv` to
+   `00_planning/history/iteration_<n>/`, as they stood at its release. Nothing else is moved
+   or copied: the state of every other file at that release is its tag (SOP-002 section 5).
+2. Write the new `plan.yaml`: `iteration`, `baseline` (the release tag it starts from),
+   `reason` (problem found in a build or in use, scope change, part no longer available, cost),
+   `addresses` (the ECRs, nonconformances and future improvements it takes up), the scope, the
+   involvement level, and gate targets. Start a new `scorecard.csv`.
+3. Add a row to `00_planning/history/README.md`: iteration, revision, release date, the reason
+   it was started, and links to its release, its plan and the builds made from it.
+
+**Nothing starts empty.** Requirements, risks, the BOM, the build-document sources and the
+tests carry forward and are edited in place. Reviews, change requests, findings, redlines,
+builds and the worklog keep counting (`DR-005` follows `DR-004`, `B002` follows `B001`).
+
+**Impact pass (G1).** For everything carried forward, the agent proposes and the person
+confirms whether the iteration changes it:
+- a requirement, risk or test the iteration does not affect keeps its result, marked
+  `carried: <result> at rev <X>`; it is not verified again;
+- one it affects goes back to `not verified` (a risk to `open`) and is verified in this
+  iteration. When unsure, it is affected.
+The same pass names the parts and documents that get a new revision; the others keep theirs,
+and the BOM lists each part's own revision (SOP-002). It also decides what happens to units
+already built: left as they are, or reworked, each recorded in `builds/unit_history.csv`.
+
 - **Scope of each gate:** only what the iteration changes. A gate the iteration does not
   affect is skipped, with the reason in `plan.yaml`. Review packages cover the changes since
-  the last release.
-- **Plan:** each iteration has its own `plan.yaml` entry (`iteration: n`).
-- **Between iterations:** a change to a released design that does not justify an iteration
-  follows SOP-001 alone (ECR, review, new revision) without gates.
+  the baseline.
+- **Release:** the release conditions (SOP-007 section 6) apply to what the iteration
+  changed; a carried result counts as verified. The new revision gets its own tag and release;
+  the earlier release stays published as it is.
 
 *Basis: ISO §8.3.2, §8.3.6. The iteration model is a minimalQMS choice.*
 

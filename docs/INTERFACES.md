@@ -12,6 +12,8 @@ worklog.md                      SOP-003  check-ins and notable working decisions
 00_planning/
   plan.yaml                     SOP-004  gates: target and actual dates
   scorecard.csv                 SOP-004  agent and human time per activity, per iteration
+  history/                      SOP-004  earlier iterations: README.md (one row per release) and
+                                         iteration_<n>/plan.yaml, scorecard.csv as they stood at release
   gates.yaml                    SOP-004  what each gate requires
 01_requirements/
   requirements.yaml             SOP-004  REQ-nnn with verification method

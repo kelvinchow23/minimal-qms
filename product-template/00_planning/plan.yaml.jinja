@@ -6,7 +6,9 @@ origin: {{ origin }}        # new, or existing: an existing design being adopted
 qms_rev: "{{ _commit }}"   # the minimalQMS revision this project runs under
 goal: ""                   # written at G0
 problem: ""                # what problem it solves, and for whom (G0)
-addresses: []              # a later iteration: the ECRs and future improvements it takes up
+baseline: null             # a later iteration: the release it starts from, e.g. PRX-A-0001-revA (SOP-004 section 7)
+reason: null               # a later iteration: why it was started
+addresses: []              # a later iteration: the ECRs, nonconformances and future improvements it takes up
 scope:
   in: []
   out: []

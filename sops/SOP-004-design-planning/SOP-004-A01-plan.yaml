@@ -5,7 +5,10 @@ origin: new                 # new, or existing: an existing design being adopted
 qms_rev: QMS-rev-A          # the minimalQMS release this product is run under
 goal: "<one or two sentences>"
 problem: "<what problem it solves, and for whom>"
-addresses: []                # a later iteration: the ECRs and future improvements it takes up, by ID
+# A later iteration only (SOP-004 section 7); iteration 1 leaves these empty.
+baseline: null               # the release this iteration starts from, e.g. PRX-A-0001-revA
+reason: null                 # why it was started: problem found in a build or in use / scope change / part no longer available / cost
+addresses: []                # the ECRs, nonconformances and future improvements it takes up, by ID
 scope:
   in: []
   out: []
