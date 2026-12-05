@@ -127,10 +127,16 @@ is approved; the qualification belongs to no product:
   a 30 mm cube, each of its three sizes within ±0.2 mm of 30.0 mm with calipers; and a 3DBenchy
   with clean overhangs and bridges, an open chimney hole and little stringing. A product's own
   parts do not qualify a process: their build checks show the parts are right, not what the
-  process can do. Record it in `qualifications.csv` in the lab repository (SOP-006-A07), with
-  the evidence kept there: the sliced file (it holds the settings), the measured sizes with
-  the instrument's `EQ-nnn`, and a photo.
-- **Requalify** when the model, material family, profile or nozzle size changes.
+  process can do.
+- **Record:** each qualification is `QUAL-nnn` in the lab repository. It has one line in the
+  register `qualifications.csv` (SOP-006-A07) and a folder `qualifications/QUAL-nnn/`. The
+  folder holds the qualification record (SOP-006-A09), the sliced file (it holds the settings)
+  and a photo. The record lists each check with its limit, result, instrument (`EQ-nnn`), who
+  checked it and the date.
+- **Decision:** the design approver decides that the process is qualified. The record quotes
+  the decision with its date and evidence location (SOP-001 section 7).
+- **Requalify** when the model, material family, profile or nozzle size changes. A
+  requalification is a new `QUAL-nnn`; earlier records are kept unchanged.
 - A process whose output cannot be fully checked afterwards (e.g. a strength that can only be
   tested destructively) needs a validation plan instead (ISO §8.5.1 f).
 *Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
@@ -154,5 +160,6 @@ and change only through a revision of this SOP.
 | SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
 | SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/inspection_checks.csv` (issued in appendix A03) |
 | SOP-006-A06 | Unit history | [SOP-006-A06-unit-history.csv](SOP-006-A06-unit-history.csv) | `builds/unit_history.csv` |
-| SOP-006-A07 | Process qualifications | [SOP-006-A07-qualifications.csv](SOP-006-A07-qualifications.csv) | lab repository `qualifications.csv` (not in product repos) |
+| SOP-006-A07 | Process qualification register | [SOP-006-A07-qualifications.csv](SOP-006-A07-qualifications.csv) | lab repository `qualifications.csv` (not in product repos) |
 | SOP-006-A08 | Print log | [SOP-006-A08-print-log.csv](SOP-006-A08-print-log.csv) | `builds/B00n/print_log.csv` |
+| SOP-006-A09 | Qualification record | [SOP-006-A09-qualification-record.md](SOP-006-A09-qualification-record.md) | lab repository `qualifications/QUAL-nnn/QUAL-nnn.md` (not in product repos) |

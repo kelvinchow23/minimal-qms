@@ -83,11 +83,13 @@ came from: a purchase line, a supplier and rough date, the original unit of an a
 (SOP-004 section 7a), or `unknown`.
 - Stock from a recorded purchase or an approved supplier is used like a bought part.
 - Stock of a Class A or critical part whose source is unknown, or is not an approved supplier,
-  is accepted by a check instead of by its supplier: its markings match the exact part on the
-  BOM, it is undamaged, and it works in the unit's tests. The check and who made it are
+  is accepted by a check instead of by its supplier: its markings match the BOM line's MPN or
+  a listed alternate (SOP-002 section 4), it is undamaged, and it works in the unit's tests. The check and who made it are
   recorded with the part in `build.yaml` (`from_stock`). No deviation is needed.
-- Class B and C stock needs no check beyond matching its BOM line.
-- Stock that cannot be shown to be the exact part is a different part (SOP-002 section 4).
+- Class B and C stock needs no check beyond matching its BOM line: the MPN or an alternate
+  where `match` is `mpn`, the description and the `match_check` where it is `spec`.
+- Stock of an `mpn` line that cannot be shown to be that MPN or an alternate is a different
+  part (SOP-002 section 4).
 
 *Basis: ISO §8.4.2 (controls in proportion to the effect on the product). Accepting stock by a
 check is a minimalQMS choice.*

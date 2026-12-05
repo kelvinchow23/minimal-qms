@@ -21,7 +21,7 @@ section 6a) raised so far is decided or deferred.
 - [ ] What is in scope, and what is explicitly out?
 - [ ] What is made in-house, and what is bought?
 - [ ] Who approves, and who builds?
-- [ ] For a new iteration: which ECRs and lessons learned does it address?
+- [ ] For a new iteration: which ECRs and future improvements does it address?
 - [ ] For an existing design being adopted (SOP-004 section 7a): what exists and where (CAD,
       built units, documents), what is missing, and is the design as found kept unedited?
       Is the as-found inventory started?
@@ -44,7 +44,7 @@ section 6a) raised so far is decided or deferred.
 
 **Records:** design review minutes and the build document with its appendices
 (A01 BOM, A02 make files including PCB files, A03 inspection and test, A04 traveller), all
-exported before the review. Software that only runs on the finished unit is not frozen at G2.
+exported before the review; the operating and service guide in outline. Software that only runs on the finished unit is not frozen at G2.
 
 **Questions**
 - [ ] Does every requirement have a design output that meets it, and a test or check that
@@ -54,6 +54,8 @@ exported before the review. Software that only runs on the finished unit is not 
       with it?
 - [ ] Is anything new or unproven, and has it been prototyped or analyzed?
 - [ ] Could the product be bought, built and tested from the build package alone?
+- [ ] Does the operating and service guide say what the product is for and not for, and carry
+      every warning a risk control relies on? Can each part expected to need service be reached?
 - [ ] Has every independent review finding been accepted, or rejected with a reason?
 - [ ] For an adopted design: does every inventory line end as a BOM line, a make file or
       "not needed"? Is any part needed for the rebuild still not identified or no longer
@@ -64,7 +66,7 @@ exported before the review. Software that only runs on the finished unit is not 
 ## G3 Verified
 
 **Records:** `build.yaml`, the travellers and `test_results.csv` for each build (`trace.csv`
-and `inspection.csv` only where kept, SOP-006); the released build document and its tag.
+and `inspection.csv` only where kept, SOP-006); the released build document and its tag; the completed operating and service guide.
 
 **Questions**
 - [ ] Has every requirement verified by test been tested on every unit, or on the agreed
@@ -74,6 +76,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 - [ ] Was the test equipment fit for use, with calibration in date?
 - [ ] Where a unit is traced, does its trace record resolve to inspected parts?
 - [ ] Did anything pass but behave unexpectedly, and is it recorded?
+- [ ] Is every condition of use found while building and testing in the operating and service
+      guide, with a label on the unit where one is needed? Were the service steps tried on a unit?
 - [ ] For an adopted design: was the unit rebuilt from the package alone, and is everything
       that had to be asked or taken from the original recorded as a finding?
 - [ ] Is every fix found while building in the build document, re-exported, and do the units
@@ -100,12 +104,14 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 
 ## G4 Released
 
-**Records:** `release.yaml` for every unit, NC records closed or dispositioned, lessons
-learned, `scorecard.csv`.
+**Records:** `release.yaml` for every unit, NC records closed or dispositioned, the operating
+and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 
 **Questions**
 - [ ] Is every unit released or dispositioned, and labelled?
 - [ ] Are open NCs and review actions closed or carried forward?
 - [ ] What went well, what went wrong, and where was the AI wrong?
-- [ ] What should the next iteration change? Are those changes raised as ECRs?
+- [ ] What should the next iteration change? Is each in the future improvements list, or
+      raised as an ECR?
+- [ ] Does each released unit go out with the operating and service guide?
 - [ ] Where did the human time go, according to the scorecard?

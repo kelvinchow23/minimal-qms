@@ -29,9 +29,9 @@ before the next stage starts. Gates are the stage reviews ISO 9001 refers to.
 |---|---|---|---|
 | Scope | **G0** | Scope approved | `plan.yaml`: goal, scope, make/buy, roles, target dates |
 | Requirements | **G1** | Requirements reviewed | `requirements.yaml` with a verification method for each requirement, and `risks.csv` |
-| Design | **G2** | Design freeze | Build document and all its appendices exported and reviewed against requirements and risks, including the make files and BOM; approved for build (SOP-002 section 5): parts may be ordered and first units built |
-| Build and verify | **G3** | Verified | Units built from the approved design and tested; results show the requirements are met (SOP-006, SOP-007); fixes found on the way are in the build document, and its revision is released (tagged, SOP-002 section 5) |
-| Release and close-out | **G4** | Released | Units released (SOP-007); lessons learned recorded, including errors made by agents; scorecard compiled (section 8) |
+| Design | **G2** | Design freeze | Build document and all its appendices exported and reviewed against requirements and risks, including the make files and BOM; operating and service guide outlined (section 10); approved for build (SOP-002 section 5): parts may be ordered and first units built |
+| Build and verify | **G3** | Verified | Units built from the approved design and tested; results show the requirements are met (SOP-006, SOP-007); fixes found on the way are in the build document, and its revision is released; the operating and service guide is completed with what the build and tests showed (tagged, SOP-002 section 5) |
+| Release and close-out | **G4** | Released | Units released (SOP-007) with the operating and service guide issued; future improvements listed (section 11); what went wrong in the work, including errors made by agents, noted in `worklog.md`; scorecard compiled (section 8) |
 
 `gates.yaml` lists the records each gate requires. A gate is not passed with records missing.
 The gate checklists (SOP-004-A06) list the records and the questions answered at each gate.
@@ -55,6 +55,7 @@ product.
 | Requirements | 3 to 6 essential functions in `requirements.yaml`, each with how it is checked | Requirements and a short `risks.csv` | Full requirements, `risks.csv`, independent review |
 | Design history | `worklog.md`: decisions and their reasons, written with the human as the work happens | `worklog.md` and one review record per gate (package and minutes in one file) | Review package and minutes per gate (SOP-003) |
 | Build document | Instructions, A01 BOM, A02 make files, A04 traveller | The same, plus test procedures in A03 | The same, plus incoming inspection (A05) and traceability where required |
+| Operating and service guide | One page, written by the agent from the design conversation, then from the build | The same, reviewed at G2 and at G3 + G4 | Reviewed at G2, G3 and G4 |
 | Verification | Essential functional checks only, listed in A03 | A test for each requirement (SOP-007) | Test procedures, results and release records (SOP-007) |
 | Validation | The G3 + G4 line: the first unit works in its intended use | At G3 + G4 | At G3 and G4 |
 | Changes after a gate | A PR: new revision and a worklog line | ECR as a PR (SOP-001) | ECR and ECO, deviations, NCs (SOP-001, SOP-008) |
@@ -101,7 +102,7 @@ a rebuild or retest. G3 is passed only when the results meet the requirements.
 ## 7. Iterations
 Development repeats in iterations. Each iteration starts at G0 from the last released
 revisions and passes the gates again.
-- **Inputs:** lessons learned (G4), nonconformances (SOP-008), feedback from use, and open
+- **Inputs:** the future improvements list (section 11), nonconformances (SOP-008), feedback from use, and open
   ECRs. G0 records which ECRs the iteration covers.
 - **Scope of each gate:** only what the iteration changes. A gate the iteration does not
   affect is skipped, with the reason in `plan.yaml`. Review packages cover the changes since
@@ -119,8 +120,9 @@ records `origin: existing`. The aim of the first iteration is a package the unit
 rebuilt from, not a better design: improvements are noted for a later iteration, unless the
 unit cannot be rebuilt without them.
 - **Keep what was found.** Before anything is changed, the existing state is recorded and
-  kept unedited in `02_design/as_found/`: photos of the built unit, the CAD as found (a copy,
-  or a marked version in the CAD tool), and any documents that came with it.
+  kept unedited in `02_design/as_found/`: the CAD as found (a copy, or a marked version in
+  the CAD tool) and any documents that came with it. Photos of the built unit are
+  recommended where one is available.
 - **G0, scope:** what exists and where (CAD, units, documents, who built it), what is missing,
   and what done means (how many units are rebuilt). The as-found inventory (SOP-004-A07) is
   started: every part of the unit and every component in the CAD, each marked as modelled,
@@ -153,7 +155,7 @@ agent at G4 from the time entries in `worklog.md`. For each activity it shows th
 time, the human's hands-on time, and the human's estimate of the time the activity would
 have taken without agents. Only time spent on the product counts: time spent on the QMS
 itself is entered apart in `worklog.md` (SOP-003 section 7) and is not a scorecard row. The
-scorecard is reviewed with the lessons learned at G4.
+scorecard is reviewed with the future improvements at G4.
 *Basis: minimalQMS choice. Supports ISO §9.1 (monitoring and measurement).*
 
 ## 9. Build package
@@ -184,6 +186,40 @@ package is complete when the product can be bought, made, built and tested from 
 It is approved for build at G2 and released at G3.
 *Basis: ISO §8.3.5, §8.5.1. The folder and its contents are a minimalQMS choice.*
 
+## 10. Operating and service guide
+Each product has one short guide for the person who uses and looks after a unit
+(`04_user_documents/<PN>_operating_and_service_guide_rev_<X>.md`, SOP-004-A08). It is a design
+output, like the build document, but it is not part of the build package: the build package
+is for whoever makes the unit, and the guide goes with the unit. It carries the product's
+revision and is reviewed in the existing gate reviews; it has no gate or approval of its own.
+- **G2, outline:** what the product is for and not for, the limits from the requirements, every
+  warning a risk control relies on (a control that is a label or an instruction has to be
+  written somewhere before the design is approved), the software the unit needs, and the parts
+  expected to need service with how they are reached. Writing the service section before the
+  freeze is a check on access.
+- **G3, completed:** the conditions of use that building and testing showed (e.g. a settling
+  time, a pinch point, a reading that is only relative), each with a label on the unit where
+  one is needed, what normal operation looks like, and the service steps as tried on a unit.
+- **G4, issued:** released with the units, under the product's revision.
+
+Something found in a build or test goes to one of three places. What must change before
+release is corrected through the record that already exists for it: an ECR (SOP-001), a fix to
+the build document (SOP-002 section 5), or a nonconformance (SOP-008). What is acceptable
+provided the user knows about it is a condition of use, and goes in this guide (and in
+`risks.csv` where it concerns safety). What would be better but can wait goes in the future
+improvements list (section 11).
+*Basis: ISO §8.3.5 (design outputs include what is needed for the product's safe and proper
+use), §8.5.1, §8.5.5. The single short guide is a minimalQMS choice.*
+
+## 11. Future improvements
+`02_design/future_improvements.csv` (SOP-004-A09) lists what the product could do better
+that does not have to change now: one line each (`FI-nnn`) with what was observed, where, and
+the suggestion. Lines are added whenever they come up, in a build, a test or in use. The list
+is read at G4 and is an input to the next iteration (section 7); a line that is taken up names
+the ECR or iteration, and one that is dropped says why. It has no classes or priorities.
+Findings from a design review stay in the findings list (SOP-003 section 6a).
+*Basis: ISO §10.1, §8.3.6. The list is a minimalQMS choice.*
+
 ## Appendices
 Appendices are forms and templates that belong to this SOP. They carry the SOP's revision
 and change only through a revision of this SOP.
@@ -197,3 +233,5 @@ and change only through a revision of this SOP.
 | SOP-004-A05 | Iteration scorecard | [SOP-004-A05-scorecard.csv](SOP-004-A05-scorecard.csv) | `00_planning/scorecard.csv` |
 | SOP-004-A06 | Gate checklists | [SOP-004-A06-gate-checklists.md](SOP-004-A06-gate-checklists.md) | Used by agents and reviewers; not copied |
 | SOP-004-A07 | As-found inventory (adopted designs) | [SOP-004-A07-as-found-inventory.csv](SOP-004-A07-as-found-inventory.csv) | `02_design/as_found/inventory.csv` |
+| SOP-004-A08 | Operating and service guide | [SOP-004-A08-operating-and-service-guide.md](SOP-004-A08-operating-and-service-guide.md) | `04_user_documents/<PN>_operating_and_service_guide_rev_<X>.md` |
+| SOP-004-A09 | Future improvements | [SOP-004-A09-future-improvements.csv](SOP-004-A09-future-improvements.csv) | `02_design/future_improvements.csv` |
