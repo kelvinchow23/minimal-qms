@@ -33,7 +33,7 @@ Every item on a BOM has a part number (PN). The rules, whatever the format:
 
 | Type | Kept in |
 |---|---|
-| **OTS part** (off the shelf) | OTS library (`minimal-qms-locker-room` repo), or the product's BOM if the team keeps no library |
+| **OTS part** (off the shelf) | OTS library (`minimal-qms-parts-library` repo), or the product's BOM if the team keeps no library |
 | **Custom part** | Product repo, in the BOM of the assembly that uses it |
 | **Custom assembly** | Product repo, as the number of its build document |
 
