@@ -52,8 +52,11 @@ used.
 *Basis: ISO §7.5.2, §7.5.3*
 
 ## 6. Change procedure
-1. **Request.** Raise an ECR stating what should change and why. An agent may draft the ECR
-   from a conversation; the author confirms it.
+1. **Request.** Raise an ECR stating what should change and why: one line in the product's
+   ECR register, `00_planning/ecrs.csv` (SOP-001-A05), numbered `ECR-nnn` in the project's own
+   sequence, with the person's words that asked for it. A GitHub issue (SOP-001-A01) may hold
+   the discussion; the register line names it. An agent may draft the ECR from a conversation;
+   the author confirms it.
 2. **Change.** Make the change on a branch, limited to one ECR. Use the commit format in
    `AGENTS.md`.
 3. **Check.** The checks are run on every change: by the agent before it asks for review,
@@ -63,9 +66,12 @@ used.
 4. **Review.** Small changes: PR review. Design changes and phase gates: formal review
    (SOP-003).
 5. **Approve.** The approver gives an explicit approval that meets section 7.
-6. **Merge.** A human merges the change. **Agents never merge.** Close the ECR with a link
-   to the change.
-7. **Release.** A human tags product and QMS releases.
+6. **Merge.** A human merges the change, or tells the agent to in words that name it ("merge
+   #25"). The agent quotes those words in the worklog before it merges. **An agent never
+   merges on its own judgment**, and an approval of a review is not a word to merge: merging,
+   tagging and publishing are each asked for separately. Close the ECR with a link to the
+   change.
+7. **Release.** A human tags product and QMS releases, or tells the agent to, in the same way.
 
 Update everything that cites a changed item in the same change.
 
@@ -87,8 +93,16 @@ An approval is valid only when the record shows:
 | **Evidence**, kept unaltered | A PR approval, or the human's reply quoted from an archived transcript |
 
 A reply counts as approval only when it answers a question that names exactly what is
-being approved. Replies during working sessions are working decisions, not approvals.
-Agents never approve. Signatures are not required.
+being approved. Replies during working sessions are working decisions, not approvals. A
+question, a hedge or a general go-ahead ("I think we might be good to go?") is not an approval:
+the agent asks the one question again. An approval covers what the question named and nothing
+else, and it does not carry over to a later change. Agents never approve. Signatures are not
+required.
+
+The evidence is the person's reply, quoted word for word in the record with its date and time
+and where the conversation is kept. A raw session transcript is not committed to a public
+repository: it holds personal data. It stays in the agent tool or the organization's private
+storage, and the record says where.
 *Basis: ISO §8.5.6, §8.6. ISO accepts electronic approval (APG guidance). The
 explicit-question rule is a minimalQMS choice.*
 
@@ -96,7 +110,9 @@ explicit-question rule is a minimalQMS choice.*
 Internal audit must be done by someone other than the person whose work is audited; in a
 one-person organization, this is an outside person. When the author is also the approver,
 a fresh agent session with no memory of the work reviews it first, and the approver
-records a decision on each finding. Approval should follow a break, ideally the next day.
+records a decision on each finding. At the human-driven level, approval should follow a
+break, ideally the next day. At the other levels gates may be passed in one session (SOP-004
+section 3a); the approver still reads the package before answering.
 *Basis: ISO §9.2.2 for internal audit. The independent agent review is a minimalQMS
 choice; ISO does not require reviewers independent of the author.*
 
@@ -108,7 +124,7 @@ affected work is released. Records captured after the fact always require a devi
 
 ## 10. Retention
 Records are retained indefinitely in the repository and are not deleted. `main` is never
-force-pushed. Formal-review transcripts are archived unaltered with their minutes.
+force-pushed. Where a session transcript is kept (section 7), it is kept unaltered.
 *Basis: ISO §7.5.3*
 
 ## Appendices
@@ -121,3 +137,4 @@ and change only through a revision of this SOP.
 | SOP-001-A02 | ECO pull request template | [SOP-001-A02-eco-pr-template.md](SOP-001-A02-eco-pr-template.md) | `.github/pull_request_template.md` |
 | SOP-001-A03 | Deviation record | [SOP-001-A03-deviation.md](SOP-001-A03-deviation.md) | `deviations/DEV-nnn.md` |
 | SOP-001-A04 | Roles register | [SOP-001-A04-roles.yaml](SOP-001-A04-roles.yaml) | `roles.yaml` |
+| SOP-001-A05 | ECR register | [SOP-001-A05-ecrs.csv](SOP-001-A05-ecrs.csv) | `00_planning/ecrs.csv` |

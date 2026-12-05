@@ -1,0 +1,2 @@
+id,title,raised,github_issue,eco_pr,status,approval
+ECR-001,Add ambient light sensing,2026-11-24,3,4,approved,"ae, 2026-11-24 10:31, quoted on PR #4 (example row - delete; status: open / approved / rejected / superseded by ECR-nnn; github_issue and eco_pr are optional)"

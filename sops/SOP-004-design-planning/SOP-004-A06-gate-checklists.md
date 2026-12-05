@@ -18,6 +18,8 @@ section 6a) raised so far is decided or deferred.
 
 **Questions**
 - [ ] What problem does the product solve, and for whom?
+- [ ] Is G0 kept to needs? A part, platform or solution the person names at G0 is noted as a
+      preference for the design stage, not decided here; design detail waits for G1 and G2.
 - [ ] What is in scope, and what is explicitly out?
 - [ ] What is made in-house, and what is bought?
 - [ ] Who approves, and who builds?
@@ -32,6 +34,9 @@ section 6a) raised so far is decided or deferred.
 
 **Questions**
 - [ ] Is each requirement measurable, with a number or a clear pass or fail?
+- [ ] Where does each number come from: the person, a standard or datasheet, a measurement, or
+      the agent's proposal? Has the person looked at every agent-proposed limit and said it is
+      not stricter than the use needs?
 - [ ] Does each requirement name its item (hardware, software), and does the plan say which
       items this project releases?
 - [ ] Does each requirement have a verification method (test, inspection, analysis or review)?

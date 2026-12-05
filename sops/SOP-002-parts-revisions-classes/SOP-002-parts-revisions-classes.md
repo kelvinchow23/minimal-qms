@@ -140,8 +140,9 @@ scheme is a minimalQMS choice.*
 ## 7. Serial numbers
 Assemblies (`PPP-A-NNNN`) receive a serial number. Parts do not; they are traced by
 purchase line or print job.
-- **Format:** `<PN>-YYMMDD<letter>`, where the date is the assembly date (or the receipt
-  date for purchased assemblies) and the letter counts units of that PN on that date: A,
+- **Format:** `<PN>-YYMMDD<letter>`, where the date is the day the unit's build starts: the
+  day of its first traveller step, so the serial number exists from step 1 and does not change
+  when the build runs over several days (or the receipt date for purchased assemblies) and the letter counts units of that PN on that date: A,
   B … Z, then AA. Example: `PRX-A-0003-261118A`.
 - **Label:** mark the serial number on the unit. Where the PN is already marked on the unit,
   the label may show only `YYMMDD<letter>`.

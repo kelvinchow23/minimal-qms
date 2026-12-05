@@ -78,10 +78,16 @@ PR with a one-line reason; earlier targets remain in the git history.
 ## 5. Requirements and risks
 - `requirements.yaml`: each requirement has an ID (`REQ-nnn`), a statement, a source
   (customer, standard or internal) and a verification method (test, inspection, analysis
-  or review).
+  or review). The source says who the requirement and each of its numbers came from: the
+  person's own words, a standard or datasheet, a measurement, or `agent-proposed` when the
+  agent suggested it and the person accepted it without a number of their own. A limit that
+  is agent-proposed is a first guess: it is marked so, and the G1 review asks where each
+  number comes from before it is frozen, because a limit that is too strict fails good units.
+- Applicable standards are listed with each requirement that comes from one (`standard`).
 - `risks.csv`: a simplified FMEA. Each line has an ID (`RISK-nnn`), the hazard or failure,
   its effect, severity and likelihood (1–5), the controls, and the requirement or test that
-  verifies the controls.
+  verifies the controls. A serious risk is one with severity 4 or 5; each must have a control
+before G1 is passed.
 
 Both are frozen at G1. Later changes follow SOP-001.
 
@@ -102,6 +108,13 @@ of the following, each followed by the date and the evidence:
   that item.
 A risk still `open` at the G3 review is a decision for that review. A product is not released
 with an open risk.
+
+**Hardware and software.** Where the product has software, the hardware and the software are
+separate items by default. The hardware is verified by a hardware bring-up test (SOP-007
+section 3): every sensor, actuator and interface answers and reads plausibly, run with a
+small test tool that belongs to the test procedure. Software that has never run on a unit is
+not frozen at G2 and does not hold up the hardware release; it is released by itself, with its
+own requirements and tests, and names the hardware revision it runs on.
 *Basis: ISO §8.3.3, §6.1.2. The FMEA format is a minimalQMS choice.*
 
 ## 6. Passing a gate
@@ -268,7 +281,7 @@ and change only through a revision of this SOP.
 | SOP-004-A03 | Requirements | [SOP-004-A03-requirements.yaml](SOP-004-A03-requirements.yaml) | `01_requirements/requirements.yaml` |
 | SOP-004-A04 | Risk list (simplified FMEA) | [SOP-004-A04-risks.csv](SOP-004-A04-risks.csv) | `01_requirements/risks.csv` |
 | SOP-004-A05 | Iteration scorecard | [SOP-004-A05-scorecard.csv](SOP-004-A05-scorecard.csv) | `00_planning/scorecard.csv` |
-| SOP-004-A06 | Gate checklists | [SOP-004-A06-gate-checklists.md](SOP-004-A06-gate-checklists.md) | Used by agents and reviewers; not copied |
+| SOP-004-A06 | Gate checklists | [SOP-004-A06-gate-checklists.md](SOP-004-A06-gate-checklists.md) | Used by agents and reviewers (`qms/forms/`) |
 | SOP-004-A07 | As-found inventory (adopted designs) | [SOP-004-A07-as-found-inventory.csv](SOP-004-A07-as-found-inventory.csv) | `02_design/as_found/inventory.csv` |
 | SOP-004-A08 | Operating and service guide | [SOP-004-A08-operating-and-service-guide.md](SOP-004-A08-operating-and-service-guide.md) | `04_user_documents/<PN>_operating_and_service_guide_rev_<X>.md` |
 | SOP-004-A09 | Future improvements | [SOP-004-A09-future-improvements.csv](SOP-004-A09-future-improvements.csv) | `02_design/future_improvements.csv` |

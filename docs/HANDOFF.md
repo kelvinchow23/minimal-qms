@@ -29,7 +29,7 @@ Codex reads `AGENTS.md`. Claude Code reads `CLAUDE.md`, which should just point 
 ## Git as lightweight PLM
 - ECR = GitHub Issue. ECO = PR referencing the ECR. Merge = approval (human only).
 - Protect `main`: PRs required, CI must pass, human approval required.
-- Commit format: `[PN] revX: change summary (ECR #n)`. Small commits, squash-merge PRs.
+- Commit format: `[PN] revX: change summary (ECR-nnn)`. Small commits, squash-merge PRs.
 - Releases = tags (e.g. `ASM-0001-revA`) with a GitHub Release attaching STEP, PDF drawings,
   Gerbers, BOM, and firmware binary.
 - Use Git LFS for large binaries. Prefer text exports (CSV BOM, KiCad, YAML).

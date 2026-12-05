@@ -2,7 +2,8 @@
 # verification: test / inspection / analysis / review
 - id: REQ-001
   statement: "<what the product must do or be, measurably>"
-  source: "<customer / standard / internal>"
+  source: "<customer / standard / internal>; who said it and when; 'agent-proposed' for a number the agent suggested"
+  standard: null          # the standard and clause, where the requirement comes from one
   verification: test
   verified_by: TP-001     # test procedure, review or analysis reference
   # Filled at G3, from the release review as approved (the requirement itself does not change):

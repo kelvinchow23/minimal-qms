@@ -27,6 +27,12 @@ Each requirement verified by test (SOP-004) refers to a test procedure
 the steps, and for each measurement the limits and the requirement checked. Test
 procedures are controlled documents (SOP-001) and are approved at G2 (design freeze).
 
+**Hardware bring-up comes first.** The test that releases hardware is a bring-up test: each
+sensor, actuator and interface is found, answers, and gives a plausible reading or response,
+with limits a good unit meets comfortably. Tests of what the product's software does (logging,
+networking, recovery) belong to the software item (SOP-004 section 5) and are not needed to
+release the hardware.
+
 Software used for testing (test firmware, scripts) belongs to the test procedure that
 uses it. It is stored with the procedure, named by version in it, and checked once to
 confirm that it measures what it claims (section 4).

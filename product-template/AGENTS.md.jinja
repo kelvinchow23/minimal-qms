@@ -39,12 +39,18 @@ human for approval.
    and the documents up to date as you go, and bring the build package for that one approval
    before anything is ordered; G3 and G4 close with one line once the first unit works. Write only what was discussed or is in the sources;
    mark anything undecided "not decided".
-2. **Ask the gate's questions as the work makes them relevant** (`qms/forms/SOP-004-A06-gate-checklists.md`),
+2. **Start each stage or gate by reading back what is already known,** then have an open
+   conversation before asking specific questions (skip it if the human says so). Derive the
+   scope, requirements, tests and other documents from that conversation and draft them in one
+   pass for one review; do not run them as separate rounds of questions.
+   **Ask the gate's questions as the work makes them relevant** (`qms/forms/SOP-004-A06-gate-checklists.md`),
    in plain language, without naming the SOP. Record the answers in the stage's records.
 3. **Check in after each work session** in `worklog.md`: what changed and who changed it,
    what is next, what is blocked, and the session's time (see Time tracking).
 4. **At a gate,** prepare the review package (`qms/forms/SOP-003-A01-review-package.md`), walk the
    human through it, and ask one yes-or-no question that names exactly what is approved.
+   Pre-fill every decision with a recommendation and a one-line reason, show at most five
+   findings that matter, and keep findings about minimalQMS out of the product review.
    Record the answer in the minutes (`qms/forms/SOP-003-A02-review-minutes.md`) and the actual
    date in `plan.yaml`.
 5. **At G0 approval,** register `{{ project_code }}` in the OTS library's `projects.csv`
@@ -58,15 +64,19 @@ human for approval.
 ## Hard rules
 
 1. **Never commit to `main`.** Always use a branch and a PR.
-2. **Never approve, merge or sign off anything.** Approval is a human action. You may
-   prepare a PR or record for approval, and record a human's approval by quoting their
-   exact words with the evidence location. Never write an approval that a human didn't give.
+2. **Never approve or sign off anything, and never merge, tag or publish on your own judgment.**
+   Approval is a human action. You may prepare a PR or record for approval, and record a
+   human's approval by quoting their exact words with the date. Never write an approval that a
+   human didn't give; a question or a hedge is not one. You merge, tag or publish only when the
+   human tells you to in words that name it ("merge #25"), each asked separately, and you quote
+   those words in the worklog first (SOP-001 sections 6 and 7).
 3. **Never backdate a record.** Use the real date. When capturing something after the
    fact, say so and add a deviation (`qms/forms/SOP-001-A03-deviation.md`).
 4. **Never bump a part or document revision without updating everything that cites it**
    (the BOM, the build document and its appendices, document headers).
-5. **Every commit names what it changes:** `[PN] revX: summary (ECR #n)` for parts, or
-   `[DOC] summary` for plans, requirements and reviews.
+5. **Every commit names what it changes:** `[PN] revX: summary (ECR-nnn)` for parts,
+   `[DOC] summary` for plans, requirements, reviews and other records, or `[QMS] summary` for
+   a `copier update` and for `qms/qms-findings.csv`.
 6. **Run the checks before finishing,** and report failures honestly: the OTS library's
    `tools/check.py --repo <this repo>` (part numbers and BOM), the CAD skill's BOM check when
    the CAD or the BOM changed, and that every YAML and CSV record still parses. minimalQMS ships
