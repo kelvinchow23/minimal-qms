@@ -104,6 +104,11 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
 
 ## Conventions
 
+- **Keep the project page (`README.md`) current.** It is for someone who might build the
+  product: what it is, why build one, a picture, how to build it (links into
+  `03_build_package/`), what it costs, key specs and status. Keep those sections in that order,
+  update them at every gate, and tell the human what you changed so they can correct it. More
+  sections may follow them.
 - Tools: MCAD is {{ mcad_tool }}, ECAD is {{ ecad_tool }}. Design sources live in `02_design/`;
   `03_build_package/` holds only the build documents, flat: `<PN>_assembly_instructions_rev_<X>.pdf` and its
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,

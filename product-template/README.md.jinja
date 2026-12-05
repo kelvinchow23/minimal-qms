@@ -1,15 +1,49 @@
 # {{ project_name }}
 
-<!-- Hero image: a render or photo of the product. -->
-![{{ project_name }}](docs/hero.png)
+<!-- This page is for someone who has never seen the project and might want to build one.
+     The six sections down to "Status" are the key ones: keep them, in this order, and keep them
+     current (the agent updates them at every gate; a person corrects them). Add more below. -->
 
+<!-- 1. Picture: a render of the current design, replaced by one of the released design at G3. -->
+![{{ project_name }}](02_design/build_document/images/finished.png)
+
+## What it is
+<!-- Two or three sentences in plain words: what the thing is and what it does. Written at G0. -->
 {{ description }}
 
-## Why it exists
-<!-- The problem it solves and where it is used. Written at G0. -->
+## Why build one
+<!-- What it lets someone do that makes it worth building: 3 or 4 short bullets. Written at G0,
+     corrected at G3 from what the built units actually do. Also say plainly what it is not for. -->
+
+<!-- 2. Photo of real units, added at G3 (from builds/B00n/). -->
+
+## Build one
+<!-- From G2 (approved for build) and again at G3 (released): one row per step, each linking the
+     file in 03_build_package/. Until then: "Not yet buildable: the design is at <stage>." -->
+Not yet buildable: the design is at Scope (G0).
+
+| Step | File |
+|---|---|
+| 1. Order the parts | Bill of materials (A01) |
+| 2. Make the custom parts | Make files (A02) |
+| 3. Assemble | Assembly instructions |
+| 4. Record and test | Traveller (A04) and test procedure (A03) |
+| 5. Use it | Operating and service guide |
+
+## What it costs
+<!-- From G2, refreshed at G3: a short BOM, one row per part (not per fastener length), cost per
+     unit in CAD with every part bought new, the price dates, and a total. Parts whose price is
+     not public say "on request" (SOP-005 section 6). Made parts say "not priced" unless costed.
+     Take the numbers from the OTS library's bom_cost.py, not by hand. -->
+
+| Part | Qty | Cost |
+|---|---|---|
+| | | |
+| **Total** | | |
 
 ## Key specs
-<!-- Filled from 01_requirements/requirements.yaml after G1. -->
+<!-- 4 to 6 bullets from 01_requirements/requirements.yaml after G1; at G3 add what the built
+     units showed that a user must know (e.g. a reading that runs high). -->
 
 ## Status
 
@@ -18,14 +52,15 @@
 | Current stage | Scope (G0) |
 | Released revision | none yet |
 | Units built | 0 |
-| BOM cost per unit | from the first release: CAD, with the price date and any parts on request |
+| What is released | <!-- hardware, software, or both; and what is not --> |
+| Known limits | <!-- what was not tested or not built as written --> |
+| Project tracker | <!-- link to the published lifecycle tracker, when there is one --> |
+
+## Where things are
+<!-- One row per kind of record and its folder, for someone looking for a file. -->
 
 ## Variants
 <!-- One row per top assembly, once there is more than one. -->
-
-## Reproduce it
-Available after the first release: the build package (`03_build_package/`) at a release tag
-has everything needed to buy, make, build and test the product.
 
 ## Scorecard
 <!-- Agent and human time per activity, from 00_planning/scorecard.csv, after each iteration. -->
