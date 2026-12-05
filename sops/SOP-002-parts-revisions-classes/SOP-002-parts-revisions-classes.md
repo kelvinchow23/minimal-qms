@@ -60,13 +60,21 @@ A, B, C …, omitting I, O, Q, S, X and Z.
 - Firmware uses its version tag (e.g. `v1.2.0`) as the revision.
 - OTS parts have no internal revision; the manufacturer part number defines them. A
   replacement MPN that is not a drop-in substitute receives a new PN.
-- **Substitutes.** Replacing an exact part (Class A, or a BOM line marked `exact_part`),
-  including one that is no longer sold, is a design change (SOP-001). The approver decides
-  whether the replacement is a drop-in: same form, fit and function, checked against the
-  datasheet and, for a part the design is built around, on a unit. A drop-in keeps the PN
-  and is added to the BOM line's notes as `alt: <manufacturer> <MPN>`; anything else
-  receives a new PN. A line that is not an exact part needs no decision: any matching part
-  may be bought (section 6).
+- **What must match.** Each OTS line of a BOM states in `match` what may be bought:
+  - `mpn`: only the manufacturer part number on the line, or an alternate listed for the PN in
+    the OTS library. A supplier part number never defines the part. Class A lines are always
+    `mpn`.
+  - `spec`: any part that matches the description. `match_check` names the feature of the
+    design to check when the part bought differs from the one listed (e.g. the insert hole
+    for a heat-set insert), or `-` when nothing needs checking.
+- **Alternates.** Adding an alternate MPN to a PN is a design change (SOP-001). The approver
+  decides whether it is a drop-in: same form, fit and function, checked against the datasheet
+  and, for a part the design is built around, on a unit. A drop-in is added to the PN's
+  `alternates` in the OTS library, with the approval reference in the change; anything else
+  receives a new PN. Replacing a part that is no longer sold follows the same rule.
+- **Checks on `spec` parts.** When a `spec` part bought differs from the one listed, the
+  builder checks the `match_check` feature before use. If it does not fit, the design is
+  changed (SOP-001) before the part is used.
 
 A revision change follows SOP-001: everything that cites the part (BOMs, build documents,
 drawings) is updated in the same change.
@@ -112,14 +120,15 @@ column, so the purchaser knows which parts may come from anywhere:
 | A01 Purchasing | Meaning |
 |---|---|
 | `Custom` | A custom part (PPP-NNNN), made to its design |
-| `Approved supplier, exact part` | Class A |
-| `Any supplier, exact part` | Class B or C, but the design depends on this exact part: a heat-set insert whose hole is drawn for it, a board the housing is built around. Marked per BOM line (`exact_part`) |
-| `Any supplier, any matching part` | Class B or C: any part that matches the BOM description |
+| `Approved supplier, this MPN` | Class A (`match` is always `mpn`) |
+| `Any supplier, this MPN` | Class B or C with `match: mpn`: the design depends on this exact part, e.g. a board the housing is built around |
+| `Any supplier, to spec: check <match_check>` | Class B or C with `match: spec` and a check, e.g. a heat-set insert whose hole is drawn for one size |
+| `Any supplier, to spec` | Class B or C with `match: spec` and no check: any part that matches the BOM description |
 
 | Class | Items | Bought from |
 |---|---|---|
 | **A** | Parts where a wrong or fake part causes a real problem: safety (power supplies), measurement (sensors), certification (radio boards), and key components | An approved supplier (SOP-005), or stock accepted by a check (SOP-005 section 5a) |
-| **B** | Low-risk parts: hardware (screws, inserts, standoffs), cables, memory cards, passive adapter boards | Any supplier; the exact part where the design depends on it |
+| **B** | Low-risk parts: hardware (screws, inserts, standoffs), cables, memory cards, passive adapter boards | Any supplier; the listed MPN where `match` is `mpn` |
 | **C** | Consumables: glue, flux, solder, zip ties | Any source |
 
 Custom parts are made in house or by a chosen maker; the critical ones are inspected on receipt
@@ -164,14 +173,15 @@ The variant, software and tag rules are a minimalQMS choice.*
   (`03_build_package/<PN>-A01_bom_rev_<X>.csv`, source `02_design/build_document/bom.csv`),
   read from the CAD tools. Columns: ref (the callout used in the assembly instruction), PN,
   rev (custom parts), description, category (`Custom (part)`, `Custom (assembly)` or `OTS`),
-  qty, unit in capitals (`EA`), and for OTS parts the manufacturer, manufacturer PN, supplier,
+  class, what must match (section 4), qty, unit in capitals (`EA`), and for OTS parts the manufacturer, manufacturer PN, supplier,
   supplier PN, link, price, and the unit and line cost in CAD, so the purchaser can order from it
-  alone. Column names: `ref`, `internal_pn`, `rev`, `description`, `category`, `purchasing`,
+  alone. Column names: `ref`, `internal_pn`, `rev`, `description`, `category`, `purchasing` (section 6),
   `qty`, `unit`, `manufacturer`, `manufacturer_pn`, `supplier`, `supplier_pn`, `link`,
   `unit_price`, `pack_qty`, `currency`, `unit_cost_cad`, `line_cost_cad`, `price_date`, `notes`. No
   blank cells: `-` where a field does not apply. Ordering data is copied into each
   product; the OTS library is the source when a team keeps one.
-- OTS library: `parts/CCC.csv` (one file per prefix), `categories.csv` and `projects.csv`.
+- OTS library: `parts/CCC.csv` (one file per prefix, with each PN's approved `alternates`),
+  `categories.csv` and `projects.csv`.
   Organization-only parts, and parts whose price must not be public, are kept in a private
   OTS library with the same layout; their numbers start at 5001 (`docs/INTERFACES.md`).
 
