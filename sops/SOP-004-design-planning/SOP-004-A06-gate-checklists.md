@@ -94,6 +94,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
       that had to be asked or taken from the original recorded as a finding?
 - [ ] Is every fix found while building in the build document, re-exported, and do the units
       to be released match it (or are the differences recorded)?
+- [ ] Release conditions: does `python tools/lifecycle.py --release-check` report that nothing
+      blocks the release (SOP-007 section 6)? Has the person seen the result?
 - [ ] Release: is the build document set to Released, and tagged `<PN>-rev<X>`?
 - [ ] Cost: were prices refreshed, and is the BOM cost per unit stated in the README with
       its date and any parts on request (SOP-005 section 6)? The cost is with every part
