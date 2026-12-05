@@ -57,8 +57,13 @@ public page showing authorized-distributor status), and a basis chosen from:
 ## 4. Purchase list
 Record each item ordered as one line in `purchases.csv`:
 - line ID (`P-nnnn`), PN, description, quantity, supplier and link to the item;
-- `order_ref`: the organization's requisition or PO number;
-- order date; on receipt, received date, quantity and supplier lot or job number;
+- order date; on receipt, the quantity received (`received_qty`). A line with a received
+  quantity counts as received;
+- `order_ref` (the organization's requisition or PO number), the received date and the
+  supplier's lot or job number are optional. Fill them where the organization's system
+  gives them or someone needs them; leave them empty otherwise. They are required only for
+  a class A part (SOP-002 section 6) and wherever traceability to purchases is required
+  (SOP-006 section 6);
 - inspection result for critical parts (SOP-006 section 3); `na` for other lines.
 
 Order for a build document approved for build at G2, or released (SOP-002 section 5).
