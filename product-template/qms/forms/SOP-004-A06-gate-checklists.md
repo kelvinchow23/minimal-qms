@@ -91,6 +91,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
 - [ ] Verification: does every requirement carry its result (pass, fail, not verified), a
       note and its evidence in `requirements.yaml`, and do the project page and the tracker
       show that table, including every requirement that was not verified?
+- [ ] Redlines: is there a marked-up PDF of each document the build corrected (the version
+      the build started from, corrections in red), beside the released version?
 - [ ] Human review: for each document a person is meant to follow (assembly instructions,
       test procedure, operating and service guide), has the person said how far they checked
       it (not reviewed, read, reviewed in detail, used), and does the project page say so in

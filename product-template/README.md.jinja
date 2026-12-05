@@ -72,12 +72,12 @@
      modules (sensors, controller) and link each to its manufacturer's page. At G3 add what
      the built units showed that a user must know (e.g. a reading that runs high).
 
-## Verification and validation
+## Design verification
      At G3: one row per requirement: ID, requirement, how it was verified, result (pass, fail or
      not verified, with a note). Written from the result fields in 01_requirements/requirements.yaml,
      the same source as the project tracker, so the two agree; where the tracker tool is present
-     it writes this table. Then one line on validation: which units were released for use, at
-     which review. A requirement that was not verified is shown in bold, never left out.
+     it writes this table. A requirement that was not verified is shown in bold, never left out.
+     Say "validation" only if a validation activity was defined and run.
 
 ## Status (rows to add at G3)
 | Scope of the release | hardware, software, or both; and what is not released |
@@ -90,7 +90,15 @@
      what was observed and the suggested change. Link the file.
 
 ## Repository contents
-     One row per kind of record and its folder, for someone looking for a file.
+     One row per folder, in the folders' numbered order (00_planning, 01_requirements, 02_design,
+     03_build_package, 04_user_documents, builds, ...): what it holds, and a link to the same
+     section of the project tracker, which follows the same order.
+
+### Redlines
+     After a build: a link to each marked-up document. A redline is delivered as a PDF of the
+     document the build started from, with every correction marked in red (old text struck
+     through, the new text beside or below it, numbered), next to the released document that
+     includes them. The list of corrections (redlines.csv) is the source, not the deliverable.
 -->
 
 ---
