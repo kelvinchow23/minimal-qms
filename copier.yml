@@ -70,4 +70,4 @@ _message_after_copy: |
   Next:
     1. cd {{ _copier_conf.dst_path }} && git init && git add -A && git commit -m "[QMS] project created from minimalQMS template"
     2. Open an agent session in the new folder and start G0. The agent reads AGENTS.md.
-    3. When G0 is approved, register {{ project_code }} in minimal-qms-locker-room/projects.csv.
+    3. When G0 is approved, register {{ project_code }} in minimal-qms-parts-library/projects.csv.

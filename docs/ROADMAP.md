@@ -31,7 +31,7 @@ One SOP per PR. Status: ✅ merged · 🔄 open · ⬜ not started
 
 | – | Follow-ups: retention kept indefinitely (#16); assemblies and serial numbers (#17); gate timeline figure (#18); purchasing via the OTS library (#19) | #16–#19 | ✅ |
 | – | Project codes for custom parts (`PPP-NNNN`, `PPP-A-NNNN`); OTS library holds off-the-shelf parts only | #20, ots-library#2 | ✅ |
-| – | **[minimal-qms-locker-room](https://github.com/kelvinchow23/minimal-qms-locker-room):** OTS part register (one CSV per prefix), purchasing upload generator, order recording, searchable catalogue site | ots-library#1–#4 | 🔄 |
+| – | **[minimal-qms-parts-library](https://github.com/kelvinchow23/minimal-qms-parts-library):** OTS part register (one CSV per prefix), purchasing upload generator, order recording, searchable catalogue site | ots-library#1–#4 | 🔄 |
 
 **If iteration 2 starts early:** ship the SOPs and appendices (steps 4–8c) first, tag them as
 QMS-rev A, and add the CI checks and Copier template (steps 9–10) as QMS-rev B during
