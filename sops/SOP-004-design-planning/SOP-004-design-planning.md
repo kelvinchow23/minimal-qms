@@ -149,8 +149,11 @@ A change starts an iteration when any one of these is true:
 1. **The requirements change:** one is added, removed, or its limit changes.
 2. **A new risk appears, or a closed one reopens.**
 3. **Verification has to be redesigned:** the existing tests cannot show the change works.
-4. **Changes are bundled:** three or more go in together, or fewer that affect each other.
-5. **An item is released for the first time** (e.g. the software).
+4. **An item is released for the first time** (e.g. the software, or a new variant: a new top
+   assembly beside the released one, SOP-002 section 8).
+
+The person may also start an iteration to plan several changes together. That is a choice;
+no number of changes forces one.
 
 These do not start one by themselves: a failed build (the iteration stays in build-and-verify
 until it passes, section 6), a part replaced by a drop-in alternate, a redline, or a problem
