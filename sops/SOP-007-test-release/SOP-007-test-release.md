@@ -27,6 +27,12 @@ Each requirement verified by test (SOP-004) refers to a test procedure
 the steps, and for each measurement the limits and the requirement checked. Test
 procedures are controlled documents (SOP-001) and are approved at G2 (design freeze).
 
+**Hardware bring-up comes first.** The test that releases hardware is a bring-up test: each
+sensor, actuator and interface is found, answers, and gives a plausible reading or response,
+with limits a good unit meets comfortably. Tests of what the product's software does (logging,
+networking, recovery) belong to the software item (SOP-004 section 5) and are not needed to
+release the hardware.
+
 Software used for testing (test firmware, scripts) belongs to the test procedure that
 uses it. It is stored with the procedure, named by version in it, and checked once to
 confirm that it measures what it claims (section 4).
@@ -69,7 +75,32 @@ covered by an NC dispositioned `use-as-is`; its trace record is complete where o
 in `release.yaml` and dispositioned; and no deviation prevents release. The agent prepares `release.yaml` with this evidence. The
 release approver approves it (SOP-001 section 7) and merges it. The checks (SOP-001 section 6) confirm the evidence
 before merge.
-*Basis: ISO §8.6*
+
+**Release conditions.** A product is not released (G3 and G4 are not approved) while any of
+these is open. Each is closed, or decided by a named person at the release review:
+
+| Record | May not be | Is closed by |
+|---|---|---|
+| Requirement of an item being released | without a result, or `fail` | `pass` with its evidence; or a named person accepts the failure (nonconformance `use-as-is`), and the user is told |
+| Risk | `open` | `closed`, `accepted` or `transferred` (SOP-004 section 5) |
+| Build check on a unit being released | open | done, or the difference recorded and dispositioned |
+| Nonconformance | without a disposition | a disposition; a corrective action for a later build is `later:` |
+| Review | waiting for a decision | the person's decision, quoted |
+| Review finding | `open`, or needing a decision | accepted and done, rejected with a reason, or `later: <what closes it>` |
+| Change request the iteration takes up | `open` | approved and merged, rejected, or superseded |
+| Redline | `open` | `incorporated` in the released documents |
+| Deviation | not approved | approval by a named person |
+| Document a person follows | with no statement of how far a person checked it | the person's own words, or the mark "Not reviewed by a person" |
+
+What may stay, marked `later: <what closes it>` and listed as carried forward: a corrective
+action that takes effect at the next build, a finding for the next revision, and future
+improvements. Requirements, risks and findings of an item that is not being released are out
+of scope, not open. Purchasing records do not block a release.
+
+The agent runs `python tools/lifecycle.py --release-check` before asking for the G3 and G4
+approvals and shows the person the result. It lists every item that blocks the release and
+fails while there is one. The tracker states the same count while the project is in progress.
+*Basis: ISO §8.6, §8.3.5. The list is a minimalQMS choice.*
 
 ## 7. Records
 `TP-nnn.md`, `test_results.csv` and `release.yaml` (product repo), and `equipment.csv` (lab

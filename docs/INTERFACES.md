@@ -110,7 +110,7 @@ product needs them).
 | `<PN>-rev<X>` | Tag of a released revision; on the top assembly it is the baseline of a released configuration | SOP-002 | `PRX-0002-revB`, `PRX-A-0001-revB` |
 | Part numbers | OTS part, custom part, custom assembly | SOP-002; default format above | `HWB-0001`, `PRX-0004` rev `B`, `PRX-A-0003` rev `A` |
 | `<PN>-YYMMDD<letter>` | Serial number (assemblies only) | SOP-002 | `PRX-A-0003-261118A` |
-| ECR `#n` | Change request (an issue) | SOP-001 | `ECR #12` |
+| `ECR-nnn` | Change request: a line in `00_planning/ecrs.csv`, in the project's own sequence | SOP-001 | `ECR-004` |
 | `SOP-nnn-Ann` | SOP appendix (form or template) | SOP-001 | `SOP-003-A01` review package |
 | `DEV-nnn` | Deviation | SOP-001 | `DEV-001` |
 | `DR-nnn` | Formal design review | SOP-003 | `DR-004` |

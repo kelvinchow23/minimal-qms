@@ -12,6 +12,7 @@ roles:
     documents: [{{ approver_id }}]
     release: [{{ approver_id }}]
     nonconformance: [{{ approver_id }}]
+  builder: [{{ approver_id }}]   # builds, inspects and tests units (SOP-006, SOP-007)
   internal_auditor: []     # must not audit their own work; name an outside person
 
 # Agents are authors and reviewers, never approvers.

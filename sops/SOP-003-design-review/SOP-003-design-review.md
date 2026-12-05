@@ -19,7 +19,9 @@ decisions, and to give the approver an informed yes or no.
 
 ## 2. Scope
 Formal reviews at gates G1–G4 (SOP-004) and for design changes that require formal review
-(SOP-001), plus check-ins between reviews.
+(SOP-001), plus check-ins between reviews. G0 is passed by an approval, not a review; its
+approval is recorded the same way, as `DR-001` with minutes only, so every gate has a record
+in one place.
 
 ## 3. Types of interaction
 
@@ -46,6 +48,18 @@ contains:
 - **Gate checklist:** at a gate review, the answer to each question in the gate checklist
   (SOP-004-A06), with links to the evidence.
 
+Keep the review short enough to be read. Every decision is pre-filled with the agent's
+recommendation and a one-line reason, so the approver corrects instead of composing. The
+package shows at most five findings that matter; the rest are in the findings list. Findings
+about minimalQMS itself are not in a product review (section 6a). At the agent-driven and
+balanced levels the package and the minutes are one file, `DR-nnn/review.md` (SOP-004
+section 3a).
+
+**Review copy.** The approver may read and comment on a copy of the package in a tool that
+allows comments (a shared document). The record stays in the repository: the package as
+reviewed, with a link to the copy; each comment answered in the copy and its outcome written
+into the minutes in the approver's words. The copy is a convenience, not the record.
+
 *Basis: ISO §8.3.4. The package format and independent agent review are a minimalQMS
 choice (SOP-001 section 8).*
 
@@ -58,7 +72,8 @@ choice (SOP-001 section 8).*
    DR-004: PRX-0002 rev B, 5 groups accepted, 1 with action A-012?"*
 5. The approver answers yes or no. The answer is the approval (SOP-001 section 7).
 
-Conduct the review in an agent tool that saves the session transcript.
+Conduct the review in an agent tool that keeps the session, so the approval can be quoted
+with its date and time (SOP-001 section 7).
 *Basis: ISO §8.3.4, §8.3.6. The walkthrough format is a minimalQMS choice.*
 
 ## 6. Records
@@ -66,12 +81,12 @@ Conduct the review in an agent tool that saves the session transcript.
 - `package.md` as reviewed, with its visuals;
 - `minutes.md`, generated using SOP-003-A02, with participants (humans, and agents with
   their models), the disposition of every group and finding, actions, and the decision,
-  with the approval quoted and its location in the transcript;
-- `transcript.*`, the unaltered session transcript.
+  with the approval quoted, its date and time, and where the conversation is kept. The raw
+  transcript is not committed to a public repository (SOP-001 section 7).
 
 The minutes are merged by a human through a PR (SOP-001). An action remains open until it
 is closed with evidence or carried forward at the next gate.
-*Basis: ISO §8.3.4, §8.3.6. Transcript archiving is a minimalQMS choice.*
+*Basis: ISO §8.3.4, §8.3.6. Quoting the approval is a minimalQMS choice.*
 
 ## 6a. Findings list
 Every finding about the product is kept in one list, `02_design/reviews/findings.csv`

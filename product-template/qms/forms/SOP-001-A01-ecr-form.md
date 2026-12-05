@@ -2,10 +2,10 @@
 name: ECR (change request)
 about: Request a change to a part, design or document (SOP-001-A01)
 title: "ECR: <short description>"
-labels: ECR
 ---
 
-<!-- SOP-001-A01 ECR form (appendix to SOP-001; revised with it).
+<!-- SOP-001-A01 ECR form (appendix to SOP-001; revised with it). Optional: the ECR itself is its
+     line in 00_planning/ecrs.csv (ECR-nnn); use this issue when the change needs a discussion.
      Fill in each section. Write "unknown" where something is not yet known. -->
 
 ## Affected items
